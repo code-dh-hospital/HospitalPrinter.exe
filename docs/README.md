@@ -6,6 +6,16 @@
 
 #
 
+## [v.3.26.1202.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612020-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612020-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612020-NasDHSolutions.json)</sup></sup></sub>
+- ✨: [HosPrinter.BangKe] Đồng bộ `strDongvaTayDuoc` khi nhập tay loại toa `01`/`06` (Enter/Tab) và khi chỉnh sửa toa tại màn hình Xuất bán lẻ (`FrmXKXuatBL`).
+- 🐛: [HosPrinter.BangKe] Sửa lỗi Chỉnh toa Xuất bán lẻ (`FrmXKXuatBL`) lưu lại báo lỗi thiếu cột `ptbanle` trong `XKXuatBLAdapter.GetChungTuDetail`, và sửa lỗi nhập tay loại toa `06: Toa đông y` không tự tính số lượng thuốc theo số thang do `strDongvaTayDuoc` bị comment out trong `txtLoaiToa_KeyDown`.
+- ☑: https://i.dh-his.com/hdhiswork/LOI/issues/1117
+- 📗: Không thay đổi cấu trúc CSDL; bổ sung `COALESCE(a.ptbanle,0) AS ptbanle` khi truy vấn chi tiết `current.pshdxn`.
+- 📕: Vào phân hệ Printer -> Xuất bán lẻ (`FrmXKXuatBL`): Chỉnh sửa và Lưu toa bán lẻ không còn báo lỗi; nhập tay mã loại toa `06` rồi nhập số ngày uống (số thang) và số lượng thuốc sẽ tự động nhân theo số thang.
+![](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-1117/debug-image-printer-frmxkxuatbl-chinhtoabanle.png)
+![](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-1117/debug-image-printer-frmxkxuatbl-toadongy06.png)
+![](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-1117/debug-image-printer-frmxkxuatbl-toadongy06-thucte.jpg)
+
 ## [v.3.26.1130.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32611300-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32611300-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32611300-NasDHSolutions.json)</sup></sup></sub>
 - ✨: **Tên người ký trên bảng kê chi phí (từ OTH.Entity, OTH.Adapter, OTH.XForms & XtraRPT):** Bảng kê lấy được họ tên người ký (bệnh nhân / thân nhân, public.pschuky.tennguoiky) dưới chữ ký người bệnh. Trên mẫu Phiếu 01 dùng song song: parameter pTenNguoiKyBenhNhan, marker <<BNNAME>> (giữ cỡ chữ của ô, tự xuống hàng) hoặc trường Footer.TenNguoiKyBenhNhan.
 - 🐛: Bệnh nhân ký lại xong in bảng kê vẫn ra chữ ký cũ khi form còn giữ bảng kê; mẫu có ô <<BNSIGN>> làm mất marker <<BNNAME>>. Nay mỗi lần in bảng kê đọc lại chữ ký, ngày ký, tên người ký từ pschuky (ưu tiên chữ ký dùng chung).
