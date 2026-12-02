@@ -6,6 +6,20 @@
 
 #
 
+## [v.3.26.1202.1]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612021-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612021-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612021-NasDHSolutions.json)</sup></sup></sub>
+- ✨: [HosPrinter] Chức năng `Xem lại chữ ký` trên `FrmInPhieuKCB` hiển thị kèm tên người ký qua `XtraRPT.Xtra.ViewSignature`; trang review khóa nút In (`Print`, `PrintDirect`) và cập nhật tên người ký sau khi ký (`OTH`, `OTH.XForms`, `XtraRPT`).
+- ✨: [HosPrinter.BangKe] Đồng bộ `strDongvaTayDuoc` khi nhập tay loại toa `01`/`06` (Enter/Tab) và khi chỉnh sửa toa tại màn hình Xuất bán lẻ (`FrmXKXuatBL`).
+- 🐛: [HosPrinter] Sửa lỗi xem lại chữ ký ở Printer chỉ truyền base64 chữ ký mà thiếu tên người ký.
+- 🐛: [HosPrinter.BangKe] Sửa lỗi Chỉnh toa Xuất bán lẻ (`FrmXKXuatBL`) lưu lại báo lỗi thiếu cột `ptbanle` trong `XKXuatBLAdapter.GetChungTuDetail`, và sửa lỗi nhập tay loại toa `06: Toa đông y` không tự tính số lượng thuốc theo số thang do `strDongvaTayDuoc` bị comment out trong `txtLoaiToa_KeyDown`.
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1026 | https://i.dh-his.com/hdhiswork/LOI/issues/1117
+- 📗: [Mo-ta-yeucau-1026-ten-nguoi-ky-chu-ky-benh-nhan.md](../../Mo-ta-he-thong/SO-HOA/Mo-ta-yeucau-1026-ten-nguoi-ky-chu-ky-benh-nhan.md) | Không thay đổi cấu trúc CSDL; bổ sung `COALESCE(a.ptbanle,0) AS ptbanle` khi truy vấn chi tiết `current.pshdxn`.
+- 📕: ![Kiểm chứng Xem lại chữ ký](https://nnotmymmhysawugaoegv.supabase.co/storage/v1/object/public/image-debug/issues/issue-1026/debug-image-signevolis-xemlaichuky-tennguoiky.png)
+![Kiểm chứng trang Review khóa nút In và hiển thị tên người ký](https://nnotmymmhysawugaoegv.supabase.co/storage/v1/object/public/image-debug/issues/issue-1026/debug-image-xtrarpt-review-tennguoiky-xemlaichuky.jpg)
+- 📕: Vào phân hệ Printer -> Xuất bán lẻ (`FrmXKXuatBL`): Chỉnh sửa và Lưu toa bán lẻ không còn báo lỗi; nhập tay mã loại toa `06` rồi nhập số ngày uống (số thang) và số lượng thuốc sẽ tự động nhân theo số thang.
+![](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-1117/debug-image-printer-frmxkxuatbl-chinhtoabanle.png)
+![](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-1117/debug-image-printer-frmxkxuatbl-toadongy06.png)
+![](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-1117/debug-image-printer-frmxkxuatbl-toadongy06-thucte.jpg)
+
 ## [v.3.26.1202.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612020-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612020-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612020-NasDHSolutions.json)</sup></sup></sub>
 - ✨: [HosPrinter.BangKe] Đồng bộ `strDongvaTayDuoc` khi nhập tay loại toa `01`/`06` (Enter/Tab) và khi chỉnh sửa toa tại màn hình Xuất bán lẻ (`FrmXKXuatBL`).
 - 🐛: [HosPrinter.BangKe] Sửa lỗi Chỉnh toa Xuất bán lẻ (`FrmXKXuatBL`) lưu lại báo lỗi thiếu cột `ptbanle` trong `XKXuatBLAdapter.GetChungTuDetail`, và sửa lỗi nhập tay loại toa `06: Toa đông y` không tự tính số lượng thuốc theo số thang do `strDongvaTayDuoc` bị comment out trong `txtLoaiToa_KeyDown`.
