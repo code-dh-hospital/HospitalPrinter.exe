@@ -6,6 +6,16 @@
 
 #
 
+## [v.3.26.1203.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612030-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612030-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612030-NasDHSolutions.json)</sup></sup></sub>
+- ✨: [HosPrinter.BangKe] Đồng bộ `strDongvaTayDuoc` khi nhập tay loại toa `01`/`06` và khi mở chỉnh sửa toa tại Xuất bán lẻ (`FrmXKXuatBL`).
+- 🐛: [HosPrinter.BangKe] Sửa lỗi `DuplicateNameException: A column named 'ptbanle' already belongs to this DataTable` trong `FrmXKXuatBL.txtSoHD_TextChanged` khi mở/xem chức năng Xuất bán lẻ (kiểm tra `Columns.Contains` và `Remove` trước khi `Columns.Add` cột biểu thức `ptbanle` và `thanhtientang`).
+- ☑: https://i.dh-his.com/hdhiswork/LOI/issues/1117
+- 📗: Không thay đổi cấu trúc CSDL (`current.pshdxn`).
+- 📕: Vào phân hệ Printer -> Xuất bán lẻ (`FrmXKXuatBL`): mở màn hình Xuất bán lẻ và chuyển chọn chứng từ không còn báo lỗi `DuplicateNameException`; chỉnh sửa và lưu toa bán lẻ bình thường.
+![](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-1117/debug-image-printer-frmxkxuatbl-chinhtoabanle.png)
+![](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-1117/debug-image-printer-frmxkxuatbl-toadongy06-thucte.jpg)
+![](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-1117/debug-image-printer-frmxkxuatbl-toadongy06.png)
+
 ## [v.3.26.1202.1]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612021-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612021-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612021-NasDHSolutions.json)</sup></sup></sub>
 - ✨: [HosPrinter] Chức năng `Xem lại chữ ký` trên `FrmInPhieuKCB` hiển thị kèm tên người ký qua `XtraRPT.Xtra.ViewSignature`; trang review khóa nút In (`Print`, `PrintDirect`) và cập nhật tên người ký sau khi ký (`OTH`, `OTH.XForms`, `XtraRPT`).
 - ✨: [HosPrinter.BangKe] Đồng bộ `strDongvaTayDuoc` khi nhập tay loại toa `01`/`06` (Enter/Tab) và khi chỉnh sửa toa tại màn hình Xuất bán lẻ (`FrmXKXuatBL`).
