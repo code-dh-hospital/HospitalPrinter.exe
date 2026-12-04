@@ -6,6 +6,28 @@
 
 #
 
+## [v.3.26.1204.1]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612041-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612041-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612041-NasDHSolutions.json)</sup></sup></sub>
+- ✨: QĐ 3556/QĐ-BYT (Phát hành đồng bộ `HospitalPrinter.exe` kèm `HosPrinter.dll v.3.26.1204.0`): Phiếu 01 (`FrmInPhieuKCB`) cảnh báo phát sinh chi phí / kiểm tra chưa đóng đồng chi trả trừ phần vượt trần 6 lần lương cơ sở (6 TLCS) theo QĐ 3556/QĐ-BYT.
+- 🐛: Không.
+- ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/167
+- 📗: Chạy script cập nhật cấu trúc CSDL QĐ 3556 trong mô tả trước khi bật QĐ 3556 (phần mềm tự kiểm tra, thiếu thì báo danh sách cột và không cho bật). Mô tả: [Mo-ta-thuc-hien-QD3556-sua-doi-XML130-4750.md](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/XML130/QD3556/Mo-ta-thuc-hien-QD3556-sua-doi-XML130-4750.md)
+- 📕: In ấn (`HospitalPrinter.exe`) -> In phiếu 01 (`FrmInPhieuKCB`): không cảnh báo sai chưa đóng đồng chi trả khi hồ sơ có cấn trừ trần 6 TLCS.
+
+## [v.3.26.1204.0]()
+- ✨: [OTH, OTH.XForms] Đóng gói bản build `HospitalPrinter.exe` đồng bộ sửa lỗi cô lập chữ ký điện tử người bệnh giữa các lần in bảng kê (`BKChiPhiKCB6556`) và giữ trạng thái khóa/mở khóa nút `Print` đúng luồng review ký / xem in.
+- 🐛: Sửa lỗi in bảng kê ở `HospitalPrinter` lấy chữ ký điện tử của bệnh nhân trước cho bệnh nhân sau không có chữ ký điện tử.
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1026
+- 📗: Không thay đổi cấu trúc CSDL. [Mo-ta-yeucau-1026-ten-nguoi-ky-chu-ky-benh-nhan.md](../../Mo-ta-he-thong/SO-HOA/Mo-ta-yeucau-1026-ten-nguoi-ky-chu-ky-benh-nhan.md)
+- 📕: ![Kiểm chứng Bảng kê QĐ 697 mở khóa nút Print và cô lập chữ ký giữa các bệnh nhân](https://nnotmymmhysawugaoegv.supabase.co/storage/v1/object/public/image-debug/issues/issue-1026/debug-image-dhbaocao-tongket697-mokhoanutin.jpg)
+- ✨: [HosPrinter.BangKe] Đồng bộ `strDongvaTayDuoc` khi nhập tay loại toa `01`/`06` và khi mở chỉnh sửa toa tại Xuất bán lẻ (`FrmXKXuatBL`).
+- 🐛: [HosPrinter.BangKe] Sửa lỗi `DuplicateNameException: A column named 'ptbanle' already belongs to this DataTable` trong `FrmXKXuatBL.txtSoHD_TextChanged` khi mở/xem chức năng Xuất bán lẻ (kiểm tra `Columns.Contains` và `Remove` trước khi `Columns.Add` cột biểu thức `ptbanle` và `thanhtientang`).
+- ☑: https://i.dh-his.com/hdhiswork/LOI/issues/1117
+- 📗: Không thay đổi cấu trúc CSDL (`current.pshdxn`).
+- 📕: Vào phân hệ Printer -> Xuất bán lẻ (`FrmXKXuatBL`): mở màn hình Xuất bán lẻ và chuyển chọn chứng từ không còn báo lỗi `DuplicateNameException`; chỉnh sửa và lưu toa bán lẻ bình thường.
+![](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-1117/debug-image-printer-frmxkxuatbl-chinhtoabanle.png)
+![](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-1117/debug-image-printer-frmxkxuatbl-toadongy06-thucte.jpg)
+![](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-1117/debug-image-printer-frmxkxuatbl-toadongy06.png)
+
 ## [v.3.26.1203.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612030-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612030-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612030-NasDHSolutions.json)</sup></sup></sub>
 - ✨: [HosPrinter.BangKe] Đồng bộ `strDongvaTayDuoc` khi nhập tay loại toa `01`/`06` và khi mở chỉnh sửa toa tại Xuất bán lẻ (`FrmXKXuatBL`).
 - 🐛: [HosPrinter.BangKe] Sửa lỗi `DuplicateNameException: A column named 'ptbanle' already belongs to this DataTable` trong `FrmXKXuatBL.txtSoHD_TextChanged` khi mở/xem chức năng Xuất bán lẻ (kiểm tra `Columns.Contains` và `Remove` trước khi `Columns.Add` cột biểu thức `ptbanle` và `thanhtientang`).
