@@ -6,6 +6,13 @@
 
 #
 
+## [v.3.26.1206.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612060-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612060-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612060-NasDHSolutions.json)</sup></sup></sub>
+- ✨: [OTH.Entity.v.1.0, HosPrinter] Bổ sung trường `taikhamngaykhi` và 21 trường đồng bộ Toa Tây y (`soyte`, `songayuong`, `taikham`, `congkhoan`, `tenkhoa`, `tenphong`, `phantram`, `mabvdk`, `tenbvdk`, `ngaybd`, `ngaykt`, `cmndqh`, `dienthoaiqh`, `mobile`, `mach`, `huyetap`, `nhietdo`, `nhiptho`, `chieucao`, `hoibenh`, `chidinhcls`) cho Toa thuốc YHCT TT55 & Toa thuốc thang TT55; truyền `taikhamngaykhi`, `songayuong`, `taikham`, `congkhoan`, `tenkhoa`, `phantram`, `chidinhcls` từ `HosPrinter.ClsFrmInPhieuKCB`.
+- 🐛: Không phát sinh.
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1087
+- 📗: Không thay đổi cấu trúc CSDL. Mô tả chi tiết: [Mo-ta-yeucau-1087-bo-sung-taikhamngaykhi-toa-yhct-thuoc-thang.md](../../Mo-ta-he-thong/KHAMBENH/Mo-ta-yeucau-1087-bo-sung-taikhamngaykhi-toa-yhct-thuoc-thang.md)
+- 📕: Phân hệ Printer (`HospitalPrinter.exe`) -> In phiếu KCB / In lại toa thuốc YHCT & toa thuốc thang TT55.
+
 ## [v.3.26.1204.1]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612041-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612041-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612041-NasDHSolutions.json)</sup></sup></sub>
 - ✨: QĐ 3556/QĐ-BYT (Phát hành đồng bộ `HospitalPrinter.exe` kèm `HosPrinter.dll v.3.26.1204.0`): Phiếu 01 (`FrmInPhieuKCB`) cảnh báo phát sinh chi phí / kiểm tra chưa đóng đồng chi trả trừ phần vượt trần 6 lần lương cơ sở (6 TLCS) theo QĐ 3556/QĐ-BYT.
 - 🐛: Không.
