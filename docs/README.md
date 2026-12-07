@@ -6,6 +6,21 @@
 
 #
 
+## [v.3.26.1207.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612070-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612070-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612070-NasDHSolutions.json)</sup></sup></sub>
+- ✨: Phát hành đồng bộ `HospitalPrinter.exe` (`Printer`) cùng các bản vá QĐ 3556/4750 (`OTH.Entity`, `OTH.Adapter`).
+- 🐛: Đồng bộ thư viện `OTH.Entity` và `OTH.Adapter` mới nhất theo rà soát QĐ 3556/4750 (`comment-57096`).
+- ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/167#issuecomment-57096 (hdhiswork/TOLAPTRINH#167)
+- 📗: Không phát sinh bảng/cột mới. Mô tả: [Mo-ta-thuc-hien-QD3556-sua-doi-XML130-4750.md](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/XML130/QD3556/Mo-ta-thuc-hien-QD3556-sua-doi-XML130-4750.md)
+- 📕: `HospitalPrinter.exe` chạy đồng bộ với các DLL QĐ 3556/4750 mới nhất.
+- ✨: [HosPrinter.BangKe] Đồng bộ `strDongvaTayDuoc` khi nhập tay loại toa `01`/`06` và khi mở chỉnh sửa toa tại Xuất bán lẻ (`FrmXKXuatBL`).
+- 🐛: [HosPrinter.BangKe] Sửa lỗi `DuplicateNameException: A column named 'ptbanle' already belongs to this DataTable` trong `FrmXKXuatBL.txtSoHD_TextChanged` khi mở/xem chức năng Xuất bán lẻ (kiểm tra `Columns.Contains` và `Remove` trước khi `Columns.Add` cột biểu thức `ptbanle` và `thanhtientang`).
+- ☑: https://i.dh-his.com/hdhiswork/LOI/issues/1117
+- 📗: Không thay đổi cấu trúc CSDL (`current.pshdxn`).
+- 📕: Vào phân hệ Printer -> Xuất bán lẻ (`FrmXKXuatBL`): mở màn hình Xuất bán lẻ và chuyển chọn chứng từ không còn báo lỗi `DuplicateNameException`; chỉnh sửa và lưu toa bán lẻ bình thường.
+![](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-1117/debug-image-printer-frmxkxuatbl-chinhtoabanle.png)
+![](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-1117/debug-image-printer-frmxkxuatbl-toadongy06-thucte.jpg)
+![](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-1117/debug-image-printer-frmxkxuatbl-toadongy06.png)
+
 ## [v.3.26.1206.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612060-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612060-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612060-NasDHSolutions.json)</sup></sup></sub>
 - ✨: [OTH.Entity.v.1.0, HosPrinter] Bổ sung trường `taikhamngaykhi` và 21 trường đồng bộ Toa Tây y (`soyte`, `songayuong`, `taikham`, `congkhoan`, `tenkhoa`, `tenphong`, `phantram`, `mabvdk`, `tenbvdk`, `ngaybd`, `ngaykt`, `cmndqh`, `dienthoaiqh`, `mobile`, `mach`, `huyetap`, `nhietdo`, `nhiptho`, `chieucao`, `hoibenh`, `chidinhcls`) cho Toa thuốc YHCT TT55 & Toa thuốc thang TT55; truyền `taikhamngaykhi`, `songayuong`, `taikham`, `congkhoan`, `tenkhoa`, `phantram`, `chidinhcls` từ `HosPrinter.ClsFrmInPhieuKCB`.
 - 🐛: Không phát sinh.
