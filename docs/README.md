@@ -6,6 +6,13 @@
 
 #
 
+## [v.3.26.1207.2]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612072-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612072-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612072-NasDHSolutions.json)</sup></sup></sub>
+- ✨: Build và phát hành đồng bộ `HospitalPrinter.exe` với bộ thư viện QĐ 3556 mới (`OTH.Entity`, `DH.PublicCLS`, `OTH.Adapter`, `HosPrinter`).
+- 🐛: Không.
+- ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/167
+- 📗: Không thay đổi cấu trúc CSDL. Mô tả: [Mo-ta-thuc-hien-QD3556-sua-doi-XML130-4750.md](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/XML130/QD3556/Mo-ta-thuc-hien-QD3556-sua-doi-XML130-4750.md)
+- 📕: `HospitalPrinter.exe` đồng bộ phiên bản DLL QĐ 3556 mới nhất (in Phiếu 01, Bảng kê 6556).
+
 ## [v.3.26.1207.1]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612071-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612071-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612071-NasDHSolutions.json)</sup></sup></sub>
 - ✨: [OTH.Entity, OTH.Adapter, OTH.XForms] Đồng bộ chức năng phát hành hóa đơn điện tử VAT M-Invoice trên phân hệ Nhà thuốc (`HospitalPrinter.exe` -> `XFrmVPNhaThuoc`): hỗ trợ chọn API phát hành ký số server `/api/InvoiceApi78/SaveSign` (giữ mặc định `/api/InvoiceApi78/Save`) và truyền trường `inv_nguoilap` vào JSON gửi M-Invoice theo cấu hình tài khoản lập hóa đơn sẵn có (`VUserCreateInvoice`: Không sử dụng / Tài khoản lập phiếu thu / Tài khoản đăng nhập HIS).
 - 🐛: [OTH.Entity, OTH.Adapter] Khắc phục lỗi deserialize khi cổng M-Invoice trả `"shdon": null` ở chế độ `/Save` và bổ sung retry 1 lần khi hết hạn token 401 (`IsRunAgain`).
