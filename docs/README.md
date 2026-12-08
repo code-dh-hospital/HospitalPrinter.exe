@@ -6,6 +6,14 @@
 
 #
 
+## [v.3.26.1208.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612080-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612080-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612080-NasDHSolutions.json)</sup></sup></sub>
+- ✨: [OTH.Adapter] Đồng bộ cập nhật JSON hóa đơn điện tử VAT M-Invoice trên phân hệ Nhà thuốc (`HospitalPrinter.exe` -> `XFrmVPNhaThuoc`) khi cấu hình Chi tiết hàng hóa với VAT chung / VAT danh mục thuốc.
+- 🐛: [OTH.Adapter] Sửa lỗi hóa đơn VAT M-Invoice phiếu nhà thuốc chi tiết: `stt_rec0` bắt đầu từ `1` (thay vì `0`), đồng thời gán đúng `details.data[*].inv_TotalAmountWithoutVat`, `details.data[*].inv_vatAmount` và `data[*].inv_TotalAmountWithoutVat`, `data[*].inv_vatAmount` (thay vì `0`) để bản thể hiện hóa đơn hiển thị đầy đủ STT và Thành tiền từng thuốc.
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1091#issuecomment-57742 (hdhiswork/YEUCAU#1091) | https://i.dh-his.com/code-dh-hospital/dh-hos-code-only/issues/498
+- 📗: Không thay đổi DDL/DML CSDL. Thực hiện theo mô tả [BỔ SUNG TÙY CHỌN PHÁT HÀNH KÝ SỐ SAVESIGN VÀ TRUYỀN inv_nguoilap CHO HÓA ĐƠN ĐIỆN TỬ VAT M-INVOICE](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/FEES/Mo-ta-yeucau-1091-vat-minvoice-savesign-inv-nguoilap.md)
+- 📕: Tắt và mở lại `HospitalPrinter.exe` sau khi cập nhật DLL mới; lập hóa đơn điện tử Nhà thuốc (`XFrmVPNhaThuoc`) ở chế độ **Chi tiết hàng hóa với VAT chung** sẽ hiển thị đúng STT `1..N` và Thành tiền từng dòng hàng.
+![](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1091/debug-image-fees-vatminvoice-e2e-summary.png)
+
 ## [v.3.26.1207.2]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612072-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612072-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612072-NasDHSolutions.json)</sup></sup></sub>
 - ✨: Build và phát hành đồng bộ `HospitalPrinter.exe` với bộ thư viện QĐ 3556 mới (`OTH.Entity`, `DH.PublicCLS`, `OTH.Adapter`, `HosPrinter`).
 - 🐛: Không.
