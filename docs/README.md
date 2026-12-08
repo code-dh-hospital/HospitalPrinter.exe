@@ -6,6 +6,48 @@
 
 #
 
+## [v.3.26.1208.1]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612081-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612081-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612081-NasDHSolutions.json)</sup></sup></sub>
+- ✨: Phát hành `HospitalPrinter.exe` đồng bộ bộ thư viện QĐ 3556/4750 (`OTH.Entity`, `OTH.Entity.v.1.0`, `OTH.Adapter`, `HosPrinter`): hỗ trợ `FrmInPhieuKCB` lưu `xml130.bang12` ngày 8 ký tự (`yyyyMMdd`), xuất đủ `xml130.bang4` CĐHA (`SI19`), đủ `ma_bs` trên `xml130.bang7`, phân bổ `GiamTran6TLCS` vào `PhanChiPhi` khớp dòng `Cộng :` với phần bằng chữ trên Bảng kê 6556 PDF (`C2`), và áp Phương án A miễn CCT (`MUC_HUONG_THE = 100%`, `T_BNCCT = 0`) khi tổng chi phí < 15% LCS hoặc có `MIEN_CUNG_CT` (`H6`).
+- 🐛: Khắc phục lỗi SQL `missing FROM-clause entry for table "nt"` tại `xSQLBENHNHAN` nhánh ngoại trú khi in phiếu BHYT từ `FrmInPhieuKCB` (`#57590`, `#57616`).
+- ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/167#issuecomment-57590 (hdhiswork/TOLAPTRINH#167)
+- 📗: Không phát sinh bảng/cột mới tại module EXE. Mô tả: [Mo-ta-thuc-hien-QD3556-sua-doi-XML130-4750.md](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/XML130/QD3556/Mo-ta-thuc-hien-QD3556-sua-doi-XML130-4750.md)
+- 📕: `HospitalPrinter.exe -> FrmInPhieuKCB`: kiểm thử thực tế đạt 9 ảnh minh chứng (`HS01`, `HS02_R2`, `HS03`, DB `xml130`).
+![](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-167/debug-image-hospitalprinter-frminphieukcb-hs01-thongtin.jpg)
+![](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-167/debug-image-hospitalprinter-frminphieukcb-hs01-bangke6556.jpg)
+![](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-167/debug-image-db-xml130-bang12-hs01-ngay8kytu.png)
+![](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-167/debug-image-db-xml130-bang4-hs01-sieuam-si19.jpg)
+![](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-167/debug-image-db-xml130-bang7-hs01-mabs.jpg)
+![](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-167/debug-image-hospitalprinter-frminphieukcb-hs02r2-thongtin.jpg)
+![](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-167/debug-image-hospitalprinter-frminphieukcb-hs02r2-bangke6556-c2.jpg)
+![](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-167/debug-image-hospitalprinter-frminphieukcb-hs03-thongtin.jpg)
+![](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-167/debug-image-hospitalprinter-frminphieukcb-hs03-bangke6556-h6.jpg)
+- ✨: [OTH.Adapter] Đồng bộ cập nhật JSON hóa đơn điện tử VAT M-Invoice trên phân hệ Nhà thuốc (`HospitalPrinter.exe` -> `XFrmVPNhaThuoc`) khi cấu hình Chi tiết hàng hóa với VAT chung / VAT danh mục thuốc.
+- 🐛: [OTH.Adapter] Sửa lỗi hóa đơn VAT M-Invoice phiếu nhà thuốc chi tiết: `stt_rec0` bắt đầu từ `1` (thay vì `0`), đồng thời gán đúng `details.data[*].inv_TotalAmountWithoutVat`, `details.data[*].inv_vatAmount` và `data[*].inv_TotalAmountWithoutVat`, `data[*].inv_vatAmount` (thay vì `0`) để bản thể hiện hóa đơn hiển thị đầy đủ STT và Thành tiền từng thuốc.
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1091#issuecomment-57742 (hdhiswork/YEUCAU#1091) | https://i.dh-his.com/code-dh-hospital/dh-hos-code-only/issues/498
+- 📗: Không thay đổi DDL/DML CSDL. Thực hiện theo mô tả [BỔ SUNG TÙY CHỌN PHÁT HÀNH KÝ SỐ SAVESIGN VÀ TRUYỀN inv_nguoilap CHO HÓA ĐƠN ĐIỆN TỬ VAT M-INVOICE](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/FEES/Mo-ta-yeucau-1091-vat-minvoice-savesign-inv-nguoilap.md)
+- 📕: Tắt và mở lại `HospitalPrinter.exe` sau khi cập nhật DLL mới; lập hóa đơn điện tử Nhà thuốc (`XFrmVPNhaThuoc`) ở chế độ **Chi tiết hàng hóa với VAT chung** sẽ hiển thị đúng STT `1..N` và Thành tiền từng dòng hàng.
+- ✨: [OTH.Entity, OTH.Adapter, OTH.XForms] Đồng bộ chức năng phát hành hóa đơn điện tử VAT M-Invoice trên phân hệ Nhà thuốc (`HospitalPrinter.exe` $\rightarrow$ `XFrmVPNhaThuoc`): hỗ trợ chọn API phát hành ký số server `/api/InvoiceApi78/SaveSign` (giữ mặc định `/api/InvoiceApi78/Save`) và truyền trường `inv_nguoilap` vào JSON gửi M-Invoice theo cấu hình tài khoản lập hóa đơn sẵn có (`VUserCreateInvoice`: Không sử dụng / Tài khoản lập phiếu thu / Tài khoản đăng nhập HIS).
+- 🐛: [OTH.Entity, OTH.Adapter] Khắc phục lỗi deserialize khi cổng M-Invoice trả `"shdon": null` ở chế độ `/Save` và bổ sung retry 1 lần khi hết hạn token 401 (`IsRunAgain`).
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1091 | https://i.dh-his.com/code-dh-hospital/dh-hos-code-only/issues/498
+- 📗: Không thay đổi DDL/DML CSDL (dùng chung cấu hình JSON `current.coderun` `hddt_allhisoption` với `Fees.exe`, mặc định `Save`). Thực hiện theo mô tả [BỔ SUNG TÙY CHỌN PHÁT HÀNH KÝ SỐ SAVESIGN VÀ TRUYỀN inv_nguoilap CHO HÓA ĐƠN ĐIỆN TỬ VAT M-INVOICE](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/FEES/Mo-ta-yeucau-1091-vat-minvoice-savesign-inv-nguoilap.md)
+- 📕: **Hướng dẫn cấu hình (dùng chung cho cả Viện phí `Fees.exe` và Nhà thuốc `HospitalPrinter.exe`):**
+  1. Mở `Fees.exe` $\rightarrow$ **Cấu hình hóa đơn điện tử** (`XFrmHisOption`) $\rightarrow$ nhấn **Chỉnh**.
+  2. Tại tab **Thông tin kết nối API - VAT M-Invoice** $\rightarrow$ nhóm **Tùy chọn áp dụng** $\rightarrow$ chọn `Phát hành hóa đơn - Không ký số (/api/InvoiceApi78/Save)` hoặc `Phát hành và ký số server (/api/InvoiceApi78/SaveSign)`.
+  3. Tại tab **Cấu hình sử dụng** $\rightarrow$ sub-tab **Cấu hình đặc thù** $\rightarrow$ nhóm **Cấu hình tài khoản lập hóa đơn trên cổng Portal** $\rightarrow$ chọn nguồn tài khoản truyền vào `inv_nguoilap` (`Không sử dụng` / `Dùng tài khoản lập phiếu thu trên HIS` / `Dùng tài khoản gửi phiếu thu lên Portal — tài khoản đăng nhập`).
+  4. Nhấn **Lưu**, sau đó tắt và mở lại `HospitalPrinter.exe` để áp dụng cấu hình khi thu phí và phát hành hóa đơn Nhà thuốc (`XFrmVPNhaThuoc`).
+![](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1091/debug-image-fees-xfrmhisoption-vatminvoice-savesign.png)
+![](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1091/debug-image-fees-xfrmhisoption-taikhoan-laphoadon.png)
+![](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1091/debug-image-fees-vatminvoice-e2e-summary.png)
+![](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1091/debug-image-fees-frmmain-fullflow.png)
+- ✨: [HosPrinter.BangKe] Đồng bộ `strDongvaTayDuoc` khi nhập tay loại toa `01`/`06` và khi mở chỉnh sửa toa tại Xuất bán lẻ (`FrmXKXuatBL`).
+- 🐛: [HosPrinter.BangKe] Sửa lỗi `DuplicateNameException: A column named 'ptbanle' already belongs to this DataTable` trong `FrmXKXuatBL.txtSoHD_TextChanged` khi mở/xem chức năng Xuất bán lẻ (kiểm tra `Columns.Contains` và `Remove` trước khi `Columns.Add` cột biểu thức `ptbanle` và `thanhtientang`).
+- ☑: https://i.dh-his.com/hdhiswork/LOI/issues/1117
+- 📗: Không thay đổi cấu trúc CSDL (`current.pshdxn`).
+- 📕: Vào phân hệ Printer -> Xuất bán lẻ (`FrmXKXuatBL`): mở màn hình Xuất bán lẻ và chuyển chọn chứng từ không còn báo lỗi `DuplicateNameException`; chỉnh sửa và lưu toa bán lẻ bình thường.
+![](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-1117/debug-image-printer-frmxkxuatbl-chinhtoabanle.png)
+![](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-1117/debug-image-printer-frmxkxuatbl-toadongy06-thucte.jpg)
+![](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-1117/debug-image-printer-frmxkxuatbl-toadongy06.png)
+
 ## [v.3.26.1208.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612080-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612080-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612080-NasDHSolutions.json)</sup></sup></sub>
 - ✨: [OTH.Adapter] Đồng bộ cập nhật JSON hóa đơn điện tử VAT M-Invoice trên phân hệ Nhà thuốc (`HospitalPrinter.exe` -> `XFrmVPNhaThuoc`) khi cấu hình Chi tiết hàng hóa với VAT chung / VAT danh mục thuốc.
 - 🐛: [OTH.Adapter] Sửa lỗi hóa đơn VAT M-Invoice phiếu nhà thuốc chi tiết: `stt_rec0` bắt đầu từ `1` (thay vì `0`), đồng thời gán đúng `details.data[*].inv_TotalAmountWithoutVat`, `details.data[*].inv_vatAmount` và `data[*].inv_TotalAmountWithoutVat`, `data[*].inv_vatAmount` (thay vì `0`) để bản thể hiện hóa đơn hiển thị đầy đủ STT và Thành tiền từng thuốc.
