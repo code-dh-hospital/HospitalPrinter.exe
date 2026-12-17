@@ -6,6 +6,14 @@
 
 #
 
+## [v.3.26.1217.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612170-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612170-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612170-NasDHSolutions.json)</sup></sup></sub>
+- ✨: Tổng hợp bản sửa lỗi màn hình `In phiếu 01` (`XFrmInPhieuKCB`) chọn `B.A.Ng.Trú` (`rdBANgoaiTru`) và `Tái khám` (`rdTaiKham`) từ các module `OTH.Common`, `OTH`, `HosPrinter`.
+- 🐛: Khắc phục lỗi `"Lỗi code [Chuyển đổi DataTable -> List<>]"` khi chọn `B.A.Ng.Trú`, sửa `rdTaiKham` gọi nhầm `sqlBANgoaiTru`, bổ sung guard `dataTable == null` cho `ToList<T>()`, và chuẩn hóa `COALESCE(..., 0)` cho `dain` trong `sqlBANgoaiTru`.
+- ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/199
+- 📗: Không thay đổi cấu trúc cơ sở dữ liệu (Zero-DDL).
+- 📕: Đảm bảo `HospitalPrinter.exe` tải danh sách bệnh nhân `B.A.Ng.Trú` và `Tái khám` ổn định trên `XFrmInPhieuKCB`.
+![E2E Trước/Sau — XFrmInPhieuKCB rdBANgoaiTru (PII Redacted)](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-199/202612170053-126_debug-image-printer-xfrminphieukcb-rdbangoaitru-before-after.png)
+
 ## [v.3.26.1216.2]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612162-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612162-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612162-NasDHSolutions.json)</sup></sup></sub>
 - ✨: (HosPrinter/OTH.XForms/XtraRPT) Hủy ký số Phiếu 01 khi mở khóa khác Ê kíp và menu **Hủy ký số Phiếu 01** trên In phiếu KCB, bật bằng tham số `cks.phieu01`.
 - 🐛: In lại Phiếu 01 sau mở khóa không còn trả PDF chữ ký cũ; hủy ký lỗi thì dừng in và không khóa `dain`; nút Hủy ký lần 1/2 trên màn hình xem PDF reset đúng toàn bộ lượt ký.
