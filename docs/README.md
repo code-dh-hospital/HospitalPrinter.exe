@@ -6,6 +6,13 @@
 
 #
 
+## [v.3.26.1217.6]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612176-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612176-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612176-NasDHSolutions.json)</sup></sup></sub>
+- ✨: Đồng bộ phát hành kèm thư viện `DH.ChuKySo.v.24.26.1217.2` và `XtraRPT.v.3.26.1217.2` (chặn cứng trùng CTS ký XML BHXH `xml = 1`, bổ sung `ORDER BY` xác định, và thông báo tường minh khi ký PDF với tài khoản gắn cờ `xml = 1`).
+- 🐛: Đóng gói lại bản phát hành đồng bộ bản vá hậu kiểm toán `TOLAPTRINH#201#issuecomment-64681`.
+- ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/201#issuecomment-64681 (hdhiswork/TOLAPTRINH#201)
+- 📗: Zero-DDL.
+- 📕: Tài liệu mô tả chi tiết: https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/Chu-ky-so/Mo-ta-tolaptrinh-201-chan-trung-cts-xml-va-cboloai.md
+
 ## [v.3.26.1217.5]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612175-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612175-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612175-NasDHSolutions.json)</sup></sup></sub>
 - ✨: [HosPrinter.BangKe] Hoàn thiện chức năng Cập nhật SL theo Số ngày uống (`F4`) & Toa mẫu 1 ngày (`F3` / `Lập`) trên `FrmXKXuatBL` (`_theoToaPhien` giữ trạng thái `[Theo toa]` qua nhiều lần bấm `F4`, bỏ nhãn `(PA4)` trên `FrmLapToaMauXBL`, bọc `try/catch` thông báo lỗi qua `XMsgBox.Error`), và bổ sung 2 cột ẩn `kho`, `ngayuong` cho lưới `dgDs`.
 - 🐛: Khắc phục đồng thời **2 lỗi**: (1) **`YEUCAU#1121`:** Khi `btnSua` bấm `F4` lần thứ 2 trở đi làm thuốc nguyên chai/hộp hoặc số lẻ tự bật lại `TheoToa=True` và nhân sai số lượng; (2) **`LOI#1143`:** Bấm `In phiếu thu` khi `Số ngày uống = 0` hoặc `txtLoaiToa` rỗng gây `NullReferenceException` tại `SetParaSoThangVaSoNgayUong()` (đã bọc guard `null` + `DataRowState` an toàn).
