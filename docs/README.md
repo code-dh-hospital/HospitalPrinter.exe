@@ -6,6 +6,14 @@
 
 #
 
+## [v.3.26.1217.2]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612172-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612172-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612172-NasDHSolutions.json)</sup></sup></sub>
+- ✨: Ghi nhận dồn nhật ký EXE cho **Đợt 3 (`A7` — In Phiếu 6556 / Kết thúc KCB)** từ `HosPrinter`, `OTH.XForms`, `OTH.Adapter`, `DH.XML4750`: nâng cấp luồng kiểm tra `OptionBK6556.Sophuttoithieuinphieu` trên `FrmInPhieuKCB`, `FrmInPhieuKK`, `XFrmCapNhatGioKTKCB`, `XFrmEditBenhAn` sang đếm lùi tự in 0-click (`0 query/giây`, `ESC` hủy sạch không ghi DB) và 1-click giờ cố định.
+- 🐛: Không sửa mã nguồn C# trên `Printer`; tương thích ngược nhị phân 100% với bộ DLL Đợt 3.
+- ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/205 | https://i.dh-his.com/code-dh-hospital/dh-hos-code-only/issues/667
+- 📗: Zero-DDL 100%. Xem đặc tả Đợt 3: [Mo-ta-tolaptrinh-205-cai-thien-ux-dem-lui-thoi-gian-toi-thieu-dot3.md](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/KHAMBENH/Mo-ta-tolaptrinh-205-cai-thien-ux-dem-lui-thoi-gian-toi-thieu-dot3.md)
+- 📕: Đã kiểm chứng E2E trên `HospitalPrinter.exe` thật (`repro_tolaptrinh205_pkpn` và `repro_tolaptrinh205_yhct4m`).
+![A7 In Phiếu 6556 Trước vs Sau PKPN](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-205/202612170241-debug-image-dot3-a7-inphieukcb-before-after.png)
+
 ## [v.3.26.1217.1]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612171-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612171-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612171-NasDHSolutions.json)</sup></sup></sub>
 - ✨: Đồng bộ phát hành `HospitalPrinter.exe` liên kết với `HosPrinter.v.3.26.1217.1` (`MoKhoaChungTuAdapter.cs`), `OTH.Adapter.v.1.26.1217.0`, `OTH.XForms.v.1.26.1217.0` (`callForm.cs`).
 - 🐛: Khắc phục tình trạng bỏ sót `SaveXML130()` khi in Phiếu 01/BV (kể cả bật `k0trukhoin38bv`) và đồng bộ `xml130` khi mở khóa chứng từ ngoại trú chưa in lại Phiếu 01.
