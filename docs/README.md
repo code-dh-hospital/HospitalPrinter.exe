@@ -6,6 +6,13 @@
 
 #
 
+## [v.3.26.1217.1]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612171-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612171-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612171-NasDHSolutions.json)</sup></sup></sub>
+- ✨: Đồng bộ phát hành `HospitalPrinter.exe` liên kết với `HosPrinter.v.3.26.1217.1` (`MoKhoaChungTuAdapter.cs`), `OTH.Adapter.v.1.26.1217.0`, `OTH.XForms.v.1.26.1217.0` (`callForm.cs`).
+- 🐛: Khắc phục tình trạng bỏ sót `SaveXML130()` khi in Phiếu 01/BV (kể cả bật `k0trukhoin38bv`) và đồng bộ `xml130` khi mở khóa chứng từ ngoại trú chưa in lại Phiếu 01.
+- ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/203
+- 📗: Không thay đổi DDL mới trong EXE này. Mô tả: [Mo-ta-tolaptrinh-203-doisoat-xml130-khong-ho-so-vang-tang-toc.md](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/BHXH/Mo-ta-tolaptrinh-203-doisoat-xml130-khong-ho-so-vang-tang-toc.md)
+- 📕: In ấn (`HospitalPrinter.exe`) -> In Phiếu 01/KBCB (`callForm`) & Mở khóa chứng từ ngoại trú (`MoKhoaChungTuAdapter`).
+
 ## [v.3.26.1217.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612170-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612170-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612170-NasDHSolutions.json)</sup></sup></sub>
 - ✨: Tổng hợp bản sửa lỗi màn hình `In phiếu 01` (`XFrmInPhieuKCB`) chọn `B.A.Ng.Trú` (`rdBANgoaiTru`) và `Tái khám` (`rdTaiKham`) từ các module `OTH.Common`, `OTH`, `HosPrinter`.
 - 🐛: Khắc phục lỗi `"Lỗi code [Chuyển đổi DataTable -> List<>]"` khi chọn `B.A.Ng.Trú`, sửa `rdTaiKham` gọi nhầm `sqlBANgoaiTru`, bổ sung guard `dataTable == null` cho `ToList<T>()`, và chuẩn hóa `COALESCE(..., 0)` cho `dain` trong `sqlBANgoaiTru`.
