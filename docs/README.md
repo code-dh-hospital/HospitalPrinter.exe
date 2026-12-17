@@ -6,6 +6,15 @@
 
 #
 
+## [v.3.26.1217.8]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612178-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612178-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612178-NasDHSolutions.json)</sup></sup></sub>
+- ✨: Đồng bộ phát hành `HospitalPrinter.exe` cùng bộ DLL 0-DDL mới (`XtraRPT`, `OTH.XForms`, `HospitalToaThuoc`, `HosPrinter`) cho `YEUCAU#1110` và tích hợp Nền tảng Nút In & Ký số Hợp nhất (`#194`) trên `HosPrinter.Forms.XFrmInPhieuKCB` (`btnInPhieu`).
+- 🐛: Khắc phục lỗi mất `EmrContext` khi ký số toa thuốc thang và lỗi rò rỉ biến static `Maba`/`EMR_makb` giữa các bệnh nhân trên `ClsFrmInPhieuKCB`.
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1110
+- 📗: Không thay đổi cấu trúc CSDL (Zero-DDL). Mô tả: [Mo-ta-yeucau-1108-1109-1110-chuan-hoa-trinh-ky-so-hoa-emr.md](../../Mo-ta-he-thong/EMR/Mo-ta-yeucau-1108-1109-1110-chuan-hoa-trinh-ky-so-hoa-emr.md)
+- 📕: E2E trên `HospitalPrinter.exe` (`XFrmInPhieuKCB` và `FrmInPhieuKCB`, `yhct_ct_full`) hoạt động ổn định, `SQL Trace errorCount = 0`, `xtrareports_emr = 0`.
+![YEUCAU #1110 Printer XFrmInPhieuKCB](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-1110/202612171439-281_e2e-01-hosprinter-xfrminphieukcb.png)
+![YEUCAU #1110 Printer FrmInPhieuKCB](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-1110/202612171441-286_e2e-02-hosprinter-frminphieukcb.png)
+
 ## [v.3.26.1217.7]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612177-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612177-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612177-NasDHSolutions.json)</sup></sup></sub>
 - ✨: Không có (cập nhật bản phát hành kèm `OTH.Entity` `1.26.1217.3` và `OTH.Adapter` `1.26.1217.5`).
 - 🐛: Khắc phục lỗi in Bảng kê 6556 mẫu 697 hiển thị sai đơn giá BH & tỷ lệ thanh toán đối với thuốc thanh toán theo tỷ lệ (`0 < tyle_tt < 100`) theo phương án PA-M3 (`xSQLTHUOC.cs`, `EBKChiPhiKCB.cs`).
