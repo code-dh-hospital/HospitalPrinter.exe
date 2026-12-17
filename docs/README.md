@@ -6,6 +6,14 @@
 
 #
 
+## [v.3.26.1217.7]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612177-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612177-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612177-NasDHSolutions.json)</sup></sup></sub>
+- ✨: Không có (cập nhật bản phát hành kèm `OTH.Entity` `1.26.1217.3` và `OTH.Adapter` `1.26.1217.5`).
+- 🐛: Khắc phục lỗi in Bảng kê 6556 mẫu 697 hiển thị sai đơn giá BH & tỷ lệ thanh toán đối với thuốc thanh toán theo tỷ lệ (`0 < tyle_tt < 100`) theo phương án PA-M3 (`xSQLTHUOC.cs`, `EBKChiPhiKCB.cs`).
+- ☑: https://i.dh-his.com/hdhiswork/LOI/issues/1139
+- 📗: Không thay đổi cấu trúc CSDL (Zero-DDL). Giữ nguyên quy ước gốc `giabhyt` lưu giá đã nhân tỷ lệ.
+- 📕: Tài liệu mô tả hệ thống: [Mo-ta-loi-1139-thuoc-ty-le-thanh-toan-bhyt-xml2-bang-ke-697.md](../../Mo-ta-he-thong/BHXH/Mo-ta-loi-1139-thuoc-ty-le-thanh-toan-bhyt-xml2-bang-ke-697.md) ([GitHub](https://github.com/code-dh-hospital/Mo-ta-he-thong/blob/main/BHXH/Mo-ta-loi-1139-thuoc-ty-le-thanh-toan-bhyt-xml2-bang-ke-697.md)).
+  ![LOI#1139 Bảng kê 697 trước/sau (BV Tâm Phúc)](https://nnotmymmhysawugaoegv.supabase.co/storage/v1/object/public/image-debug/issues/issue-1139/debug-image-admin-xfrmbkhosokcb-bangke-pam3-truoc-sau.png)
+
 ## [v.3.26.1217.6]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612176-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612176-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612176-NasDHSolutions.json)</sup></sup></sub>
 - ✨: Đồng bộ phát hành kèm thư viện `DH.ChuKySo.v.24.26.1217.2` và `XtraRPT.v.3.26.1217.2` (chặn cứng trùng CTS ký XML BHXH `xml = 1`, bổ sung `ORDER BY` xác định, và thông báo tường minh khi ký PDF với tài khoản gắn cờ `xml = 1`).
 - 🐛: Đóng gói lại bản phát hành đồng bộ bản vá hậu kiểm toán `TOLAPTRINH#201#issuecomment-64681`.
