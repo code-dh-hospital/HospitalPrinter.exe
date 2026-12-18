@@ -6,6 +6,13 @@
 
 #
 
+## [v.3.26.1218.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612180-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612180-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612180-NasDHSolutions.json)</sup></sup></sub>
+- ✨: Đồng bộ phát hành kèm thư viện `DH.ChuKySo.v.24.26.1218.0` (hỗ trợ Viettel MySign theo đơn vị `#64647`, mở đồng bộ ký PDF cho VNPT SmartCA `loai = 3`, cache CTS tổ chức XML4750).
+- 🐛: Đóng gói lại bản phát hành đồng bộ bản cập nhật `YEUCAU#1111#64746`.
+- ☑: [hdhiswork/YEUCAU#1111#64746](https://i.dh-his.com/hdhiswork/YEUCAU/issues/1111#issuecomment-64746 (hdhiswork/YEUCAU#1111)) | [PR #696](https://i.dh-his.com/code-dh-hospital/dh-hos-code-only/pulls/696)
+- 📗: Zero-DDL.
+- 📕: Tài liệu mô tả chi tiết: [Tích hợp chữ ký số VNPT SmartCA & đa nhà cung cấp CKS](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/Chu-ky-so/Mo-ta-yeucau-1111-tich-hop-cks-vnpt-smartca.md).
+
 ## [v.3.26.1217.8]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612178-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612178-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612178-NasDHSolutions.json)</sup></sup></sub>
 - ✨: Đồng bộ phát hành `HospitalPrinter.exe` cùng bộ DLL 0-DDL mới (`XtraRPT`, `OTH.XForms`, `HospitalToaThuoc`, `HosPrinter`) cho `YEUCAU#1110` và tích hợp Nền tảng Nút In & Ký số Hợp nhất (`#194`) trên `HosPrinter.Forms.XFrmInPhieuKCB` (`btnInPhieu`).
 - 🐛: Khắc phục lỗi mất `EmrContext` khi ký số toa thuốc thang và lỗi rò rỉ biến static `Maba`/`EMR_makb` giữa các bệnh nhân trên `ClsFrmInPhieuKCB`.
