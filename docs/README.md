@@ -6,6 +6,13 @@
 
 #
 
+## [v.3.26.1218.2]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612182-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612182-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612182-NasDHSolutions.json)</sup></sup></sub>
+- ✨: Rebuild & đồng bộ `HospitalPrinter.exe` theo `XtraRPT.v.3.26.1218.4` và `HosPre.Reports.v.1.26.1218.0` (hỗ trợ luồng số hóa không CKS `SOHOA` 0-DDL và marker vân tay `<<VTSIGN>>`).
+- 🐛: Đảm bảo `HospitalPrinter.exe` trên CI `dh-msbuild` liên kết đúng các symbol mới từ `XtraRPT` và `HosPre.Reports`.
+- ☑: [YEUCAU #1109](https://i.dh-his.com/hdhiswork/YEUCAU/issues/1109)
+- 📗: Không thay đổi DDL/CSDL (`0-DDL`).
+- 📕: `HospitalPrinter.exe` được build lại đồng bộ sau khi `XtraRPT.dll` và `HosPre.Reports.dll` đã xuất bản lên `dhlibraries`.
+
 ## [v.3.26.1218.1]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612181-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612181-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612181-NasDHSolutions.json)</sup></sup></sub>
 - ✨: Đồng bộ phát hành `HospitalPrinter.exe` hợp nhất cùng các DLL `OTH.Entity.v.1.0`, `HospitalToaThuoc`, `HosPrinter.BangKe`, `HosPrinter` để bổ sung 3 tham số `chungtu_khole`, `chungtu_loaikhoaduoc`, `chungtu_loaikhoaduoc_nhan` cho các luồng Xuất bán lẻ (`FrmXKXuatBL`: nút `In ấn` / `SetParaSoThangVaSoNgayUong` và nút `In C21` / `MauC21C31Tuthietke`), In phiếu KCB (`FrmInPhieuKCB`: in lại toa TT05/TT55, `InTemChiDinhUong`, Da Liễu XtraRPT).
 - 🐛: Bảo toàn xử lý `Số ngày uống = 0` (`LOI#1143`) trên `FrmXKXuatBL`, bọc `try/finally ClearKhoLeContext()` tại `ClsFrmInPhieuKCB` và giữ đúng `muangoai` / `Lable_BHYT_NT` cũ.
