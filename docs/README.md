@@ -6,6 +6,31 @@
 
 #
 
+## [v.3.26.1218.3]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612183-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612183-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612183-NasDHSolutions.json)</sup></sup></sub>
+- ✨: `[OTH.Adapter, OTH.XForms.v.1.0]` Bổ sung bộ lọc 03 trạng thái ký số BAĐT (`Tất cả toa thuốc` mặc định, `Toa thuốc đã ký số`, `Toa thuốc chưa ký số`) tại tab `Chưa xác nhận` và hiển thị cột trạng thái `Ký số BAĐT` (`Đã ký`, `Ký 1 phần`, `Đã hủy ký`, `Chưa ký` kèm màu sắc & tooltip 0% PII) trên cả 2 tab của Form `Xác nhận toa thuốc` (`XFrmXacNhanToaThuoc`, DHS-EMR `badt_dhs.signs`). Không thay đổi quy trình duyệt/hủy xác nhận toa thuốc, tự động ẩn trên CSDL không dùng DHS-EMR.
+- 🐛: Tối ưu truy vấn `current.chungtu` SARGable (`ngayhd`, `loaixn`) và batch lookup 1 query `badt_dhs.signs` (`Index Scan`, 0 cột nặng), xử lý chính xác BANT / multi-toa / multi-PDF / log append-only / toa hướng thần-gây nghiện (`-H`, `-N`).
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1134
+- 📗: Zero-DDL 100% — không thay đổi cấu trúc CSDL, không tạo index mới, tương thích PostgreSQL 9.4+.
+- 📕: Vào `Printer` → `Quản lý in toa` → `Xác nhận toa thuốc` để lọc và đối chiếu trạng thái ký số BAĐT thực tế của từng toa thuốc.
+  - Thực hiện theo mô tả [BỔ SUNG BỘ LỌC 3 TRẠNG THÁI VÀ HIỂN THỊ TRẠNG THÁI KÝ SỐ BAĐT (DHS-EMR) TẠI FORM XÁC NHẬN TOA THUỐC (PRINTER)](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/Printer/Mo-ta-yeucau-1134-xac-nhan-toa-thuoc-ky-so-badt.md)
+  - Ảnh kiểm chứng E2E (16 ảnh · 0% PII):
+    - Đối chiếu Trước/Sau Kho 14: ![](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1134/202612180829-396_yc1134_compare_before_after_kho14.png)
+    - Đối chiếu Trước/Sau Kho 13: ![](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1134/202612180829-397_yc1134_compare_before_after_kho13.png)
+    - Case 1 (Trước sửa Kho 14): ![](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1134/202612180829-382_yc1134_case1_before_kho14.png)
+    - Case 1 (Trước sửa Kho 13): ![](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1134/202612180829-383_yc1134_case1_before_kho13.png)
+    - Case 2A (Kho 14 · Tất cả · 5/5 Đã ký gồm BANT): ![](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1134/202612180829-384_yc1134_case2_kho14_tatca.png)
+    - Case 2B (Kho 14 · Đã ký số · 5/5): ![](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1134/202612180829-385_yc1134_case2_kho14_daky.png)
+    - Case 2C (Kho 14 · Chưa ký số · 0 dòng): ![](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1134/202612180829-386_yc1134_case2_kho14_chuaky.png)
+    - Case 3A (Kho 13 · Tất cả · 10 Đã ký / 1 Chưa ký): ![](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1134/202612180829-388_yc1134_case3_kho13_tatca.png)
+    - Case 3B (Kho 13 · Chưa ký số · K45.00156): ![](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1134/202612180829-389_yc1134_case3_kho13_chuaky.png)
+    - Case 3C (Kho 13 · Đã ký số · K8.00140 KY->HUYKY->KY): ![](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1134/202612180829-390_yc1134_case3_kho13_daky.png)
+    - Case 3 (Tab Đã xác nhận Kho 14 · K09.00143 Đã ký): ![](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1134/202612180829-387_yc1134_case3_kho14_daxn_k09_00143.png)
+    - Case 3D (Tab Đã xác nhận Kho 13 · K09.00144 Chưa ký): ![](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1134/202612180829-391_yc1134_case3_kho13_daxn_k09_00144.png)
+    - Case 4A (Duyệt toa chưa ký không chặn): ![](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1134/202612180829-392_yc1134_case4_after_confirm.png)
+    - Case 4B (Thực tế 3 sắc thái Đã hủy ký / Chưa ký / Đã ký): ![](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1134/202612180829-393_yc1134_case4_omon_tatca_huyky.png)
+    - Case 4C (Lọc Chưa ký số bao gồm Đã hủy ký): ![](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1134/202612180829-394_yc1134_case4_omon_chuaky_huyky.png)
+    - Case 5 (Hồi quy DB không có `badt_dhs.signs`): ![](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1134/202612180829-398_yc1134_case5_nobadt_clean.png)
+
 ## [v.3.26.1218.2]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612182-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612182-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612182-NasDHSolutions.json)</sup></sup></sub>
 - ✨: Rebuild & đồng bộ `HospitalPrinter.exe` theo `XtraRPT.v.3.26.1218.4` và `HosPre.Reports.v.1.26.1218.0` (hỗ trợ luồng số hóa không CKS `SOHOA` 0-DDL và marker vân tay `<<VTSIGN>>`).
 - 🐛: Đảm bảo `HospitalPrinter.exe` trên CI `dh-msbuild` liên kết đúng các symbol mới từ `XtraRPT` và `HosPre.Reports`.
