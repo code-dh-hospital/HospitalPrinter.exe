@@ -6,6 +6,17 @@
 
 #
 
+## [v.3.26.1221.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612210-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612210-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612210-NasDHSolutions.json)</sup></sup></sub>
+- ✨: Cho phép hai máy dùng chung người ký giữa các ê kíp Phiếu 01 và chờ khi trùng lượt ký.
+- 🐛: Giữ quyền của máy đang chọn ê kíp khác khi dùng chung mã nhân viên.
+- ☑: Nguồn Orca Item #189 (chưa có issue Gitea sản phẩm).
+- 📗: Cấu hình lưu trong JSON hiện có, khóa advisory PostgreSQL cấp phiên. Zero-DDL. Đặc tả hệ thống: https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/Chu-ky-so/Mo-ta-item-189-khoa-ky-so-phieu-01.md
+- 📕: Ký thử trên DB cô lập với mock loopback. Ảnh popup chờ và hết giờ được chụp từ form chẩn đoán trong Printer. Bằng chứng gồm 4 ảnh WinForms đã kiểm tra PII và 0 video E2E.
+  - ![Hai máy dùng chung mã ký và nhận cảnh báo](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-189/202612210732-debug-image-printer-frmchonekipkyso-soft-warning.png)
+  - ![Màn hình chờ bệnh nhân ký với 0 khóa ký số](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-189/202612210741-debug-image-printer-patientsign-no-staff-lock-redacted.png)
+  - ![MAY-B chờ khóa mã 103 do MAY-A giữ trong phiên chẩn đoán](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-189/202612210745-debug-image-printer-frmchokhoakyso-may-a.png)
+  - ![Hộp thoại chọn thử chờ tiếp hoặc hủy ký khi hết 5 giây](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-189/202612210746-debug-image-printer-xmsg-timeout-5s.png)
+
 ## [v.3.26.1218.3]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612183-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612183-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612183-NasDHSolutions.json)</sup></sup></sub>
 - ✨: `[OTH.Adapter, OTH.XForms.v.1.0]` Bổ sung bộ lọc 03 trạng thái ký số BAĐT (`Tất cả toa thuốc` mặc định, `Toa thuốc đã ký số`, `Toa thuốc chưa ký số`) tại tab `Chưa xác nhận` và hiển thị cột trạng thái `Ký số BAĐT` (`Đã ký`, `Ký 1 phần`, `Đã hủy ký`, `Chưa ký` kèm màu sắc & tooltip 0% PII) trên cả 2 tab của Form `Xác nhận toa thuốc` (`XFrmXacNhanToaThuoc`, DHS-EMR `badt_dhs.signs`). Không thay đổi quy trình duyệt/hủy xác nhận toa thuốc, tự động ẩn trên CSDL không dùng DHS-EMR.
 - 🐛: Tối ưu truy vấn `current.chungtu` SARGable (`ngayhd`, `loaixn`) và batch lookup 1 query `badt_dhs.signs` (`Index Scan`, 0 cột nặng), xử lý chính xác BANT / multi-toa / multi-PDF / log append-only / toa hướng thần-gây nghiện (`-H`, `-N`).
