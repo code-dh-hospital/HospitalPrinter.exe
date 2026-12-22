@@ -6,6 +6,16 @@
 
 #
 
+## [v.3.26.1222.2]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612222-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612222-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612222-NasDHSolutions.json)</sup></sup></sub>
+- 🐛: Đồng bộ logic xác định `MA_DOITUONG_KCB` theo QĐ 3276/QĐ-BYT từ `OTH.Adapter` (`XML4750_MA_DOITUONG_KCB_QD3276`): thêm Guard không BHYT (trừ thẻ tạm `thetam = 1`), đưa `10` và nhóm không phải tự đến (`1.2 -> 1.1 -> 1.3 -> 1.4 -> 1.5 -> 1.7`) lên trước nhóm tự đến (`1.16/1.17 -> 1.13/1.14/1.18 -> 1.11 -> 1.12 -> 1.15 -> 3.6 -> 3.2 -> 3.3`), dùng `IsNoiTruThuc()` cho `1.15`/`3.6`/`3.2`, và cache in-memory 5 tham số `current.system`.
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1143
+- 📗: https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/XML130/QD4570/ma_doituong_kcb_qd3276.md
+- 📕: Đối soát E2E trên `192.168.50.79:5433 / db_vienydhdt_122026` & `192.168.50.79:5438 / an_omon_full_07122026` (0% PII):
+  - ![Bảng kê 01/KBCB Trước (1.17) vs Sau (1.1)](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-1143/202612220235-477_debug-image-bangke-01kbcb-truoc-vs-sau-1143.png)
+  - ![XML3176 Case 2, 3, 4, 5c](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-1143/202612220236-482_debug-image-xml4750-case2-3-4-5c-1143.png)
+  - ![XML3176 Case 5a Không BHYT -> 9](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-1143/202612220303-483_capture_qa-adm-5a_1797908590661.png)
+  - ![XML3176 Case 5b Cấp cứu & Hồi quy cấp 2 Ô Môn](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-1143/202612220349-486_debug-image-xml4750-omon-case5b-cap2-1143.png)
+
 ## [v.3.26.1222.1]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612221-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612221-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612221-NasDHSolutions.json)</sup></sup></sub>
 - ✨: YEUCAU#1142: HospitalPrinter.exe: chọn kho cấp phát khi đăng nhập (≥ 2 kho) và Hệ thống > “Đổi kho cấp phát (F9)”; menu / loại đơn vị / kiểm tồn / tiêu đề phiếu in theo kho phiên.
 - 🐛: Đóng gói lại với DLL đã phát hành của YEUCAU#1142 (không đổi mã nguồn EXE): OTH.Adapter 1.26.1222.1, OTH.XForms 1.26.1222.0, OTH.XForms.v.1.0 1.26.1222.5, LibraryApp 4.26.1222.0, HosMed.Core 3.26.1222.0, HosPrinter 3.26.1222.3.
