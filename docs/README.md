@@ -6,6 +6,24 @@
 
 #
 
+## [v.3.26.1223.1]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612231-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612231-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612231-NasDHSolutions.json)</sup></sup></sub>
+- ✨: `[OTH.Entity, OTH.Adapter, OTH.XForms.v.1.0]` Bổ sung kiểm tra trạng thái ký số BAĐT tươi khi bấm **Xác nhận toa thuốc** (`XFrmXacNhanToaThuoc`) theo cấu hình 3 mức trong `printer_option` → `Khoaduoc` (`0` Cho phép mặc định / `1` Cảnh báo hỏi xác nhận / `2` Không cho phép) kèm giao diện cấu hình trên `XFrmOptionPrinter`.
+- 🐛: Lọc bỏ dòng `KY` có `filepath` rỗng trong `BatchLoadLatestSigns`; không chặn thao tác *Hủy xác nhận* ở tab *Đã xác nhận*.
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1141
+- 📗: Zero-DDL; dùng `current.coderun` (`printer_option`) và `badt_dhs.signs`, tự bỏ qua an toàn trên CSDL không có `badt_dhs.signs`.
+- 📕: Thực hiện theo mô tả [Kiểm tra trạng thái ký số BAĐT khi Xác nhận toa thuốc](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/Printer/Mo-ta-kiem-tra-ky-so-badt-khi-xac-nhan-toa-thuoc.md).
+![E2E Summary](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-1141/202612230256-247_debug-image-printer-yeucau1141-e2e-summary.png)
+![Case 1 Mức 0 Cho phép](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-1141/debug-image-printer-case1-muc0-chophep.png)
+![Case 2 Mức 1 Cảnh báo hỏi xác nhận](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-1141/202612230256-246_debug-image-printer-xfrmxacnhantoathuoc-muc1-canhbao.png)
+![Case 3 Mức 2 Chặn cứng](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-1141/202612230256-244_debug-image-printer-xfrmxacnhantoathuoc-muc2-chan.png)
+![Case 4 Toa Đã ký OK](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-1141/202612230256-245_debug-image-printer-xfrmxacnhantoathuoc-muc2-daky-ok.png)
+![Case 5 BANT HUYKY chặn cứng](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-1141/debug-image-printer-case5-dahuyky-bant-chan.png)
+![Case 6b KY rỗng filepath chặn cứng](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-1141/debug-image-printer-case6b-ky-rong-filepath.png)
+![Case 7a Cấu hình 3 mức Khoa Dược](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-1141/202612230255-243_debug-image-printer-xfrmoptionprinter-3muc.png)
+![Case 7b Hủy xác nhận mức 2](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-1141/debug-image-printer-case7b-huyxacnhan-muc2.png)
+![Case 7c BANT Đã ký](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-1141/debug-image-printer-case7c-bant-daky.png)
+![Case 7d DB non-EMR](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-1141/debug-image-printer-case7d-non-emr.png)
+
 ## [v.3.26.1223.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612230-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612230-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612230-NasDHSolutions.json)</sup></sup></sub>
 - 🐛: Phát hành đồng bộ `OTH.Adapter` (`v.1.26.1223.0`): chuẩn hóa thứ tự xác định `MA_DOITUONG_KCB` theo QĐ 3276/QĐ-BYT (`XML4750_MA_DOITUONG_KCB_QD3276()`), bổ sung Guard không BHYT, tối ưu cache `Common.HisObj.Dmdoituong` & static cache `current.system` (TTL 60s), và xử lý các edge case theo chỉ đạo #67483.
 - ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1143
