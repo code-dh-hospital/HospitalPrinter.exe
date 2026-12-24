@@ -6,6 +6,15 @@
 
 #
 
+## [v.3.26.1224.3]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612243-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612243-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612243-NasDHSolutions.json)</sup></sup></sub>
+- ✨: `[OTH.XForms, OTH.XForms.v.1.0]` Tự động nạp đủ 3 thông tin xuất hóa đơn (Tên Cty, Địa chỉ Cty, MST) cho phiếu thu Nhà thuốc (`loaixn == "xbb"`) khi bấm `btnThem` trên `XFrmVPNhaThuoc` (ưu tiên `current.thuchi` `ngayct DESC LIMIT 1` → fallback `current.dmbenhnhan`), kèm `DevExpress FlyoutPanel` cảnh báo Tiếp nhận / trường thiếu.
+- 🐛: Vá lỗi copy-paste validate `QHNS` trên `XFrmVPNhaThuoc.cs` (`txtQHNS` thay vì `masothueTextEdit`), chặn fallback địa chỉ nhà riêng khi đã có Tên Cty/MST, và bảo toàn `diachi <= 250` ký tự.
+- ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/243
+- 📗: Zero-DDL; cột `dmbenhnhan.mstnoict` đã có sẵn; dùng chung `InvoiceInfoAutoFillHelper` (`OTH.XForms.v.1.0`).
+- 📕: Thực hiện theo mô tả [Tự động lấy thông tin xuất hóa đơn khi lập phiếu thu (Fees & Printer)](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/FEES/Mo-ta-tolaptrinh-243-auto-load-thong-tin-xuat-hoa-don.md).
+![Case 4 Printer xbb Flyout](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-243/202612230442-271_case4-printer-xbb-flyout.png)
+![Case 5 Printer Validate QHNS](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-243/202612230442-272_case5-printer-qhns-validate.png)
+
 ## [v.3.26.1224.2]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612242-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612242-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612242-NasDHSolutions.json)</sup></sup></sub>
 ﻿- 🐛: Đồng bộ phát hành OTH.Adapter.v.1.26.1224.2 (R3 P1-1 & P1-2 — AGiamDinh.4750.XML01.MA_DOITUONG_KCB.cs): thay CmdPgSQL.DbOid (live SQL pg_database) bằng KqClsToaThuocHelper.BuildDbScopeKey(CmdPgSQL.conn) (0 SQL round-trip, null-safe); bổ sung TTL 60s, giới hạn 256 entries và không cache giá trị rỗng "" cho _dmDoiTuongBhytFallbackCache; khóa chặt Guard Nhóm 0 (string.IsNullOrEmpty(bhyt) || bhyt == "0" trả "9" kể cả khi isTheTam == true).
 - ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1143
