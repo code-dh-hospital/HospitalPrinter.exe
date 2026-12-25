@@ -6,6 +6,13 @@
 
 #
 
+## [v.3.26.1225.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612250-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612250-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612250-NasDHSolutions.json)</sup></sup></sub>
+- ✨: [Item #258 — PR #810 + PR #811] Đóng gói bản build mới đồng bộ OTH.v.1.26.1225.0 và XtraRPT.v.3.26.1225.1 (bổ sung bộ công cụ Report Designer Zero-Script: nút dropdown Chèn mã QR 3 preset + cảnh báo mềm khi lưu và dropdown Chèn chữ ký / EMR 8 lệnh + Wizard 5 kiểu gán người ký + Auto-add Parameter Confirm + Validator 10 bẫy).
+- 🐛: Không thay đổi mã nguồn C# của EXE; cập nhật tham chiếu DLL mới nhất từ dhlibraries (OTH.dll, XtraRPT.dll).
+- ☑: Item #258 (PR #810 + PR #811)
+- 📗: Zero-DDL — không thay đổi CSDL.
+- 📕: Áp dụng tự động trên tất cả màn hình Trình thiết kế mẫu in (XtraDesign, XtraDesignV2, DesignForm, XtraPrint, ClsXtraReport Bar/Ribbon).
+
 ## [v.3.26.1224.5]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612245-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612245-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612245-NasDHSolutions.json)</sup></sup></sub>
 - ✨: Đóng gói bản phát hành mới tích hợp tính năng hiển thị đồng thời **Vân tay + Chữ ký điện tử** (Mẫu `01/KBCB` & DH EMR) với 4 chế độ cấu hình `CheDoVanTayVaChuKy` (`0/1/2/3`, mặc định `0` giữ nguyên hành vi cũ) từ các thư viện `OTH.Entity v1.26.1224.2`, `DH.SignEvolis v1.26.1224.0`, `OTH.Adapter v1.26.1224.4`, `OTH.XForms.v.1.0 v1.26.1224.2`, `OTH.XForms v1.26.1224.2`, `XtraRPT v3.26.1224.0`, `HosPrinter v3.26.1224.3`.
 - 🐛: Đảm bảo chốt chặn `TOLAPTRINH#237`, `XemLaiChuKy` và luồng `"Ký sau"` (`dh-benhnhan-ky-go`) bảo toàn 100% vân tay & tương thích ngược DB cũ (`42703`).
