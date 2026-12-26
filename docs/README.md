@@ -6,6 +6,40 @@
 
 #
 
+## [v.3.26.1226.3]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612263-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612263-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612263-NasDHSolutions.json)</sup></sup></sub>
+
+### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng
+
+- **Mục đích:** Hỗ trợ in, xem trước, ký số và theo dõi lịch sử in **Bảng kê 01/BV BANT theo đợt** trực tiếp tại `Printer` (radio riêng `rdoBantTheoDot`) và `Fees` (menu dropdown `btnKetToan ▼`), đồng bộ 1-1 với `Prescription`.
+- **Phạm vi ảnh hưởng & mặc định:** Mặc định **TẮT (`0`)** trên cả 2 phân hệ - không ảnh hưởng 8 radio cũ tại `Printer` hay nút Kết toán thường tại `Fees`. Bật/tắt tại `OptionPrinter` (tab *Dành cho Khoa dược* -> *Quản lý bệnh án ngoại trú*) và `OptionFees` (tab *Cấu hình chung*).
+- **Yêu cầu CSDL / dịch vụ kèm theo:** `Zero-DDL` (tương thích PG `9.4+`). *(Lưu ý mẫu in: 2 mẫu `XRptBKChiPhiKCB6556[.0]` cần bind `Footer.Solanin` / `Footer.TenTaiKhoanInPhieu01` nếu đơn vị muốn in số lần in lên giấy.)*
+- **Phiên bản tương thích:** `HospitalPrinter.exe v3.26.1226.3` (cùng chuỗi DLL `OTH.Entity v1.26.1226.2`, `OTH.Adapter v1.26.1226.3`, `OTH.XForms.v.1.0 v1.26.1226.3`, `OTH.XForms v1.26.1226.1`, `HosPrinter v3.26.1226.1`, `HosFees v3.26.1226.0`).
+- **Hướng dẫn sử dụng:** [Wiki hướng dẫn](https://i.dh-his.com/dh-assets/dh-huong-dan/wiki/Printer-In-bang-ke-01BV-BANT-theo-dot-Printer-Fees-YEUCAU-1155) | [HTML offline](https://i.dh-his.com/dh-assets/dh-huong-dan/raw/branch/main/guides/printer/in-bang-ke-01bv-bant-theo-dot-printer-fees-yeucau-1155.html)
+
+---
+
+### Phần 2 — Chi tiết thay đổi
+
+- ✨: Phát hành `HospitalPrinter.exe` tích hợp DAG 5 DLL (`OTH.Entity v1.26.1226.2`, `OTH.Adapter v1.26.1226.3`, `OTH.XForms.v.1.0 v1.26.1226.3`, `OTH.XForms v1.26.1226.1`, `HosPrinter v3.26.1226.1`) hỗ trợ radio riêng `rdoBantTheoDot` in Bảng kê 01/BV BANT theo đợt, menu `cmsBantTheoDot`, watermark đỏ `ravien = 0` và link Wiki trên `XFrmOptionPrinter`.
+- 🐛: Giữ nguyên 100% giao diện & 8 radio lọc cũ khi mặc định Tắt (`0`); vá rò rỉ static watermark `fXrptBkchiphi6556` sang Ngoại trú thường và lỗi đọc `makb_goc` khiến ngày vào `01/01/0001`.
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1155
+- 📗: Zero-DDL 100% (PG 9.4+); tái sử dụng `current.uuid_state` (`Bitmap Index Scan on pk_uuid_state`, `0.069 ms`), `current.nhatky` và check PK `current.bnnoitru` (`0.024 ms`); `GetBenhNhanBantTheoDot` SARGable (`0.665 ms`).
+- 📕: Đã kiểm chứng E2E qua `dh-his-bridge` v3.31.1 (`0% PII`, `HTTP 200`), so sánh 1-1 `Fees` vs `Printer` vs `Prescription` khớp `0.0000%` pixel diff trên `153,525` điểm mẫu PDF. Đầy đủ **14/14 ảnh E2E S3 (`0% PII`, `HTTP 200`)**:
+  - #1 Printer mặc định Tắt (0): ![](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1155/202612261203-1122_yc1155_01_printer_default_off.png)
+  - #2 Option Printer (2): ![](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1155/202612261203-1123_yc1155_02_option_printer_mode2.png)
+  - #3 Printer rdoBantTheoDot hàng 4: ![](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1155/202612261203-1124_yc1155_03_printer_rdoBantTheoDot_mode2.png)
+  - #4 Fees mặc định Tắt (0): ![](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1155/202612261203-1125_yc1155_04_fees_default_off.png)
+  - #5 Option Fees (1): ![](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1155/202612261203-1126_yc1155_05_option_fees_mode1.png)
+  - #6 Fees btnKetToan split-button (104px): ![](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1155/202612261203-1128_yc1155_07_fees_mode1_dropdown.png)
+  - #7 Printer 01/BV PDF v2 (sau vá makb_goc): ![](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1155/202612261205-1131_yc1155_06v2_printer_01bv_fixed_dates_clean.png)
+  - #8 Option Printer kèm link Wiki: ![](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1155/202612261329-yc1155_01_option_printer_wiki_link.png)
+  - #9 Option Fees kèm link Wiki: ![](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1155/202612261329-yc1155_02_option_fees_wiki_link.png)
+  - #10 Bản tạm ravien=0 watermark đỏ: ![](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1155/202612261329-yc1155_03_printer_rv0_watermark_top.png)
+  - #11 Printer rdoBantTheoDot 3 dòng BANT: ![](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1155/202612261329-yc1155_04_printer_rdoBantTheoDot_3rows.png)
+  - #12 Ngoại trú thường không rò rỉ watermark: ![](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1155/202612261329-yc1155_05_outpatient_no_watermark_leak.png)
+  - #13 Fees dropdown btnKetToan đang mở: ![](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1155/202612261329-yc1155_06_fees_btnKetToan_dropdown_open.png)
+  - #14 Ghép song song 1-1 Fees vs Printer vs Prescription: ![](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1155/202612261329-1147_composed_horizontal_1798291739458.png)
+
 ## [v.3.26.1226.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612260-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612260-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612260-NasDHSolutions.json)</sup></sup></sub>
 - ✨: [YEUCAU#1162 / Option 1] Đóng gói phát hành `HospitalPrinter.exe` tích hợp DAG 4 DLL (`OTH.Entity`, `OTH.Adapter`, `OTH.XForms.v.1.0`, `HosPrinter.BangKe`) cho tùy chọn cập nhật TK in phiếu thu cuối Xuất bán lẻ, đồng bộ QR Vietinbank & lọc `dain` 3 báo cáo (mặc định TẮT `0`, giữ nguyên `YEUCAU#908`).
 - 🐛: Không thay đổi mã nguồn C# của EXE; khắc phục `solanin=NULL` khi in lại XBL, khử gọi lặp `UpdateDain` 2 lần ở mẫu `0/1/4`, đồng bộ đủ 6 rào chắn QR & kiểm tra khóa sổ im lặng (`IsMonthDayOpenSilent`).
