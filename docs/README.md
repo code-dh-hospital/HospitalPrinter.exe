@@ -6,6 +6,27 @@
 
 #
 
+## [v.3.26.1227.1]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612271-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612271-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612271-NasDHSolutions.json)</sup></sup></sub>
+### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng
+- **Mục đích:** Bổ sung cấu hình **Cảnh báo / chặn in Phiếu 01 (Bảng kê KCB)** tại `Printer` (`XFrmOptionPrinter` → tab *Dành cho Khoa dược*) khi bác sĩ chưa xác nhận kết thúc khám (`madv_inphieu` hoặc `ket_qua_dtri` còn trống), kèm 3 tùy chọn đối tượng áp dụng (`BHYT`, `Thu phí`, `Vừa BHYT + Thu phí`).
+- **Phạm vi ảnh hưởng & mặc định an toàn:** Mặc định **`0` (Cho phép / Không kiểm tra)** và 3 cờ đối tượng `false` (`0` truy vấn phát sinh thêm khi chưa bật). Khi lần đầu chuyển từ `0` sang `1` hoặc `2`, giao diện tự động tick sẵn cả 3 đối tượng.
+- **CSDL:** `Zero-DDL` 100% (lưu JSON trong `current.coderun` `code = 'printer_option'`, tương thích PostgreSQL `9.4+`).
+- **Phiên bản tương thích đợt phát hành:** `OTH.Entity v1.26.1227.0`, `OTH.XForms.v.1.0 v1.26.1227.1`, `HosPrinter v3.26.1227.0`, `Printer v3.26.1227.1`.
+- **Tài liệu mô tả:** [Mo-ta-Canh-bao-chan-in-phieu-KCB-chua-xac-nhan-ket-thuc-kham.md](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/Printer/Mo-ta-Canh-bao-chan-in-phieu-KCB-chua-xac-nhan-ket-thuc-kham.md)
+---
+### Phần 2 — Chi tiết thay đổi
+- ✨: [Printer | HosPrinter | OTH.XForms.v.1.0 | OTH.Entity] Phát hành `HospitalPrinter.exe v3.26.1227.1` cho chức năng cảnh báo/chặn in Phiếu 01 khi chưa xác nhận kết thúc khám (`V_KiemTraKetThucKhamTruocKhiInPhieu01`, 3 mức `0/1/2` + 3 đối tượng `BHYT` / `Thu phí` / `Vừa BHYT + Thu phí`), chặn trước `TOLAPTRINH#237` và trước mọi side-effect tại `btnIn_Click`, `btnKhongIn_Click`, `BtnInBADT01KBCB_Click` (`!isHuyKy`), không miễn trừ `btnBnKhongKyTen`.
+- 🐛: Lazy-evaluate `ResolvePatientSignMakb` (`0` query DB cho mức `0`, nhánh miễn trừ và đối tượng không tích chọn); xử lý đúng BANT quyết toán trong ngày (`bant = 1`), bẫy 375 hồ sơ thiếu `ket_qua_dtri`, bẫy `chidinhcls.bhyt = 1` giả trên BN `dt.bhyt = 0`, loại trừ dịch vụ chênh lệch BHYT (`dichvu = 1 AND chenhlech > 0`) và lọc toa thực xuất (`pshdxn.soluong > 0`).
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1148
+- 📗: Zero-DDL 100%; `EXPLAIN (ANALYZE, BUFFERS)`: `Index Scan using psdangky_idx2` (`0.075 ms`) và `chidinhcls_idx` + `pshdxn_idx_fees` (`0.157 ms`, `0 Seq Scan`).
+- 📕: Đã kiểm chứng E2E đầy đủ trên 2 CSDL (`nghia_db_vienydhdt_xnktkham_01bv` & `db_vienydhdt_122026`) qua `dh-his-bridge` v3.31.2 (`0% PII`, `HTTP 200`):
+  - 🎬 **Video kiểm thử E2E (`0% PII`, `7.11 MB`, `HTTP 200`):** [Xem/Tải video (630_video_qa-1148-db2_1798345283287.mp4)](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-1148/202612270421-630_video_qa-1148-db2_1798345283287.mp4)
+  1. Case 0 (`XFrmOptionPrinter` 0 → 2 tự tick 3 đối tượng): ![](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/bridge-debug/202612270334-614_debug-image-printer-xfrmoptionprinter-before-vs-after.png)
+  2. Mức 1 (Cảnh báo) vs Mức 2 (Chặn): ![](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/bridge-debug/202612270316-609_debug-image-printer-frminphieukcb-muc1-vs-muc2.png)
+  3. DB1 Case 3a/3b (Đã XN vs Chưa XN — BANT `N2026150809`): ![](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-1148/202612270423-618_debug-image-printer-db1-case3ab-compare.png)
+  4. DB2 Case 2a (BN BHYT có dịch vụ chênh lệch `dichvu=1, chenhlech>0`): ![](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-1148/202612270423-632_debug-image-printer-db2-case2a-compare.png)
+  5. DB2 Case 3e (Stale UI 2 chiều — Chưa XN → Đã XN): ![](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-1148/202612270450-637_debug-image-printer-db2-case3e-rev-compare.png)
+
 ## [v.3.26.1227.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612270-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612270-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612270-NasDHSolutions.json)</sup></sup></sub>
 ### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng
 - **Mục đích:** Khôi phục menu `Bệnh nhân ký` / `Xem lại chữ ký` trên `Treatment` (`xfrmTongKetCP_697`), sửa chữ ký scan (`pictureBox3` và `<<NVSIGN:[Footer.*]>>` kèm fix `Dpi=254`), sửa trống `Footer.TenTaiKhoanInPhieu01` và đồng bộ ký gộp trực tiếp 2/2 (`ForceCheDoTrinhKyTuanTu=false`, `LOI#1147` & Mục 8.1) trên `Printer` / `Prescription` / `Treatment`.
