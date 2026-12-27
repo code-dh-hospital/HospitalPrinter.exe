@@ -6,6 +6,35 @@
 
 #
 
+## [v.3.26.1227.2]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612272-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612272-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612272-NasDHSolutions.json)</sup></sup></sub>
+
+### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng
+
+- **Mục đích:** Gộp in **Bảng kê 01/BV (BANT theo đợt)** trực tiếp vào radio **`Bệnh án Ng.Trú` (`rdoBANT`)** tại `Printer → In phiếu KCB`; bấm **`In toa thuốc + Mẫu BHYT`** 1 lần vừa trừ kho/in toa vừa in `01/BV` (bỏ radio thừa `BANT theo đợt (01/BV)`). Thêm **`Xem trước Bảng kê 01/BV (BANT đợt)`** (xem thuần, không trừ kho, không tăng lượt in) & **`Xem lịch sử in Bảng kê 01/BV`** trên mũi tên **`▼`** của nút `In toa thuốc + Mẫu BHYT`.
+- **Phạm vi ảnh hưởng & mặc định:** Mặc định **TẮT (`0`)** tại `OptionPrinter → Dành cho Khoa dược → Quản lý bệnh án ngoại trú → In bảng kê 01/BV BANT theo đợt`. Không ảnh hưởng 7 radio còn lại, không mọc mũi tên `▼` khi tắt, không ảnh hưởng Nhà thuốc (`khoaduoc = 2`), không ảnh hưởng `Fees.exe` / `Prescription.exe` / `Treatment.exe`.
+- **Yêu cầu CSDL / dịch vụ kèm theo:** `Zero-DDL` (tương thích PG `9.4+`).
+- **Phiên bản tương thích:** `OTH.XForms.dll v.1.26.1227.6`, `HosPrinter.dll v.3.26.1227.1`, `HospitalPrinter.exe v.3.26.1227.2` (tương thích ngược với `Fees.exe v3.26.1226.1+`).
+- **Hướng dẫn sử dụng:** [Wiki hướng dẫn](https://i.dh-his.com/dh-assets/dh-huong-dan/wiki/Printer-In-bang-ke-01BV-BANT-theo-dot-Printer-Fees-YEUCAU-1155) | [HTML offline](https://i.dh-his.com/dh-assets/dh-huong-dan/raw/branch/main/guides/printer/in-bang-ke-01bv-bant-theo-dot-printer-fees-yeucau-1155.html)
+
+---
+
+### Phần 2 — Chi tiết thay đổi
+
+- ✨: [Printer | HosPrinter | OTH.XForms | PR #847 (`d7d6afc852`)] Phát hành `HospitalPrinter.exe v.3.26.1227.2` (tích hợp `OTH.XForms.dll v.1.26.1227.6` & `HosPrinter.dll v.3.26.1227.1`): gộp in `01/BV` BANT theo đợt vào radio **`Bệnh án Ng.Trú` (`rdoBANT`)**, gỡ radio thừa `rdoBantTheoDot` (`panel5.Height = 78`), bổ sung pure-preview `PreviewOnlyCleanDialogByOption` (`XemTruocThuanBangKe01`) & `Xem lịch sử in Bảng kê 01/BV` trên dropdown `btnIn ▼` tương thích 100% `UnifiedPrintSign`, miễn trừ `ToaXuatVien == 2` cho `YEUCAU#1148`.
+- 🐛: Khắc phục KT1 `#71385` (Lỗi A mất thuốc & không trừ kho, Lỗi B lệch `ravien`/`madt`/`ct.namkt` mất ca), khóa đủ `R1..R12` + `R13a` (`maubhyt_qd3455 != "1"` chống in đúp) + `R13b` (cấu hình lệch `madv = '14'` / `msdvcp = '13'` có `dmkhocp.khoaduoc = 2`), chống trừ kho kép (`R2`) và đồng bộ 2 dòng `dain=0/1` (`R10`).
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1155
+- 📗: Zero-DDL PG `9.4+`; `GetBenhNhanBANT` giữ nguyên `GROUP BY` (`MAX(...)`, parity `238 = 238`, `shared hit = 6886`, `29.4 ms`; `341 = 341` trên DB `1.27 GB`); PK `bnnoitru` `0.024 ms`.
+- 📕: Đầy đủ **9/9 ảnh E2E S3 (`T1..T8`, `0% PII`, `HTTP 200`):**
+  - T1 (`Option=0`, Non-Admin, `R6/R7`): ![](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1155/202612271506-1205_yc1155_pa1_T1_opt0_pure.png)
+  - T2 (`Option=2`, `R10`, đủ thuốc + CLS): ![](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1155/202612271506-1207_yc1155_pa1_T2_rdobant_list_costs.png)
+  - T3 (Xem trước thuần `ravien=0` vs `ravien=1`, `R3/R4`): ![](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1155/202612271506-1221_yc1155_pa1_T3_preview_compare.png)
+  - T4 (1 click trừ kho + mở `01/BV` `ravien=0`): ![](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1155/202612271506-1211_yc1155_pa1_T4_01bv_modal.png)
+  - T5 (Chống trừ kho kép `R2`, `solanin=2`): ![](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1155/202612271506-1212_yc1155_pa1_T5_solanin2_no_double_stock.png)
+  - T6 (Stale UI `ravien=0→1` đọc tươi bỏ watermark): ![](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1155/202612271506-1222_yc1155_pa1_T6_stale_ui_and_pdf.png)
+  - T7a (`Option=1` + `ravien=0`): ![](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1155/202612271506-1215_yc1155_pa1_T7a_mode1_ravien0.png)
+  - T7b (`ketthucbant=1` + `#1148=Chặn` + `R5/R8/R10`): ![](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1155/202612271506-1216_yc1155_pa1_T7b_ketthucbant1_r5_r8_r10.png)
+  - T8 (`UnifiedPrintSign` ON/OFF & Nhà thuốc `13/13` + lệch `14/13`, `R6/R9/R13b`): ![](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1155/202612271506-1223_yc1155_pa1_T8_unified_and_nhathuoc.png)
+
 ## [v.3.26.1227.1]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612271-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612271-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612271-NasDHSolutions.json)</sup></sup></sub>
 ### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng
 - **Mục đích:** Bổ sung cấu hình **Cảnh báo / chặn in Phiếu 01 (Bảng kê KCB)** tại `Printer` (`XFrmOptionPrinter` → tab *Dành cho Khoa dược*) khi bác sĩ chưa xác nhận kết thúc khám (`madv_inphieu` hoặc `ket_qua_dtri` còn trống), kèm 3 tùy chọn đối tượng áp dụng (`BHYT`, `Thu phí`, `Vừa BHYT + Thu phí`).
