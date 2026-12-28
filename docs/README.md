@@ -6,6 +6,43 @@
 
 #
 
+## [v.3.26.1228.4]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612284-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612284-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612284-NasDHSolutions.json)</sup></sup></sub>
+
+### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng
+
+- **Vị trí trên phần mềm (UI HIS):** `Prescription` → **Khám bệnh** (`FrmKhamBenh`) → **In phiếu 01/KBCB** (`FrmInPhieuKK`), và `HospitalPrinter` → **In phiếu KCB / Cập nhật giờ kết thúc KCB** (`XFrmInPhieuKCB`, `XFrmCapNhatGioKTKCB`).
+- **Mục đích:** Khắc phục triệt để lỗi **giờ y lệnh công khám (`KB03`) bằng giờ ra viện (`NGAY_YL == NGAY_RA`)** khi in Phiếu 01/KBCB và xuất hồ sơ giám định BHYT XML 130/4750 (PKĐK Phương Nam `96148` & toàn hệ thống).
+- **Trải nghiệm vận hành (UX 0-click / 1-click):**
+  - Khi cơ sở bật `Sophuttoithieuinphieu > 0`: hệ thống tự đối chiếu cả **công khám (`current.chidinhcls` kho `KB`)** và **khám bệnh (`current.khambenh`)** ngoài các nhánh CLS/toa thuốc; nếu chưa đạt mốc hợp lệ thì hiện hộp đếm lùi 0-click kèm nhãn rõ mốc gốc (vd `Công khám (KB03): HH:mm:ss`) và tự động in khi đủ giờ.
+  - Khi cơ sở để `Sophuttoithieuinphieu = 0`: chỉ kích hoạt rào chắn chống trùng phút `YYYYMMDDHH24MI` nếu giờ in nằm **cùng phút** với mốc y lệnh lớn nhất (tự chờ sang phút kế tiếp 0-click; nếu đã sang phút mới thì **0 popup**, in thẳng).
+  - Tại cửa ngõ `HospitalPrinter` (`XFrmInPhieuKCB` / `XFrmCapNhatGioKTKCB`) và `FrmKhamBenh`: chặn chọn giờ kết thúc khám cùng phút với giờ y lệnh lớn nhất và hỗ trợ gợi ý 1-click sang phút hợp lệ kế tiếp.
+- **Yêu cầu CSDL & hiệu năng:** **`Zero-DDL 100%`** — không thêm bảng/cột/index, tương thích hoàn toàn **PostgreSQL `9.4+`**. `EXPLAIN (ANALYZE, BUFFERS)` trên DB thật lớn đạt `0.540 ms` (28.52 GB) và `0.915 ms` (39.04 GB), 6/6 Index Scan/Index Only Scan, `0` Seq Scan.
+- **Bảng phiên bản tương thích (6 repo DAG — `TOLAPTRINH#293` · `PR #867`):**
+  | Tầng | Module | Phiên bản mới |
+  | :---: | :--- | :--- |
+  | 1 | `OTH.Adapter.dll` | `v.1.26.1228.3` |
+  | 2 | `DH.XML4750.dll` | `v.1.26.1228.1` |
+  | 3 | `OTH.XForms.dll` | `v.1.26.1228.4` |
+  | 4 | `HosPrinter.dll` | `v.3.26.1228.2` |
+  | 5 | `Prescription.exe` | `v.3.26.1228.2` |
+  | 5 | `HospitalPrinter.exe` | `v.3.26.1228.4` |
+
+---
+
+### Phần 2 — Chi tiết thay đổi
+
+- ✨: [Printer | `TOLAPTRINH#293` · `PR #867`] Phát hành `HospitalPrinter.exe v.3.26.1228.4` tích hợp đồng bộ chuỗi DAG (`OTH.Adapter v.1.26.1228.3` → `DH.XML4750 v.1.26.1228.1` → `OTH.XForms v.1.26.1228.4` → `HosPrinter v.3.26.1228.2`) cho các cửa ngõ in Phiếu 01/KBCB (`XFrmInPhieuKCB`, `XFrmCapNhatGioKTKCB`, `ClsHauThem`). Không sửa mã nguồn C# của EXE này.
+- 🐛: Đóng gói phát hành đồng bộ `HospitalPrinter.exe` để bảo đảm rào chắn cùng phút `NGAY_YL < NGAY_RA` (kể cả công khám `KB03` và khi `Sophuttoithieuinphieu = 0`) hoạt động nhất quán trên cả `Prescription.exe` và `HospitalPrinter.exe`.
+- ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/293
+- 📗: Zero-DDL 100%, tương thích PostgreSQL `9.4+`. `EXPLAIN (ANALYZE, BUFFERS)` đạt `0.540 ms` trên `pkpn_26122026_full` (28.52 GB, 6/6 Index Scan/Index Only Scan, `0` Seq Scan) và `0.915 ms` trên `pknp_26122026_full` (39.04 GB, 60 dòng/lượt, 6/6 Index Scan/Index Only Scan, `0` Seq Scan).
+- 📕: Build Release 6/6 dự án DAG `0` lỗi, review độc lập chỉ-đọc `PASS (0 P0 / 0 P1)`, E2E MCP LIVE Case 1–4 trên `tmp_repro_pkpn_gioyl_rv_2812` (`dh-his-bridge`, `eInvoiceMode=block`, `blockSigning=true`, `0% PII`, `6/6` ảnh S3 `HTTP 200`, `XML4750/130` `0 findings`):
+  - **Tổng hợp 4 Case Sau sửa (2x2):** ![TOLAPTRINH#293 E2E Composite](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/fix/tolaptrinh-293-gioyl-rv/202612281415-1325_tolaptrinh_293_e2e_after_composite.png)
+  - **Case 1 (PKPN `Sophut=1.0`, đếm lùi A7 0-click hiện mốc `KB03`):** ![Case 1](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/fix/tolaptrinh-293-gioyl-rv/202612281415-1320_case1_pkpn_a7_countdown_kb03.png)
+  - **Case 2A (`Sophut=0`, rào chắn cùng phút tự chờ sang phút kế tiếp 0-click):** ![Case 2A](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/fix/tolaptrinh-293-gioyl-rv/202612281415-1321_case2a_same_minute_guard_param0.png)
+  - **Case 3A (`HospitalPrinter` — `XFrmInPhieuKCB` chặn cùng phút & gợi ý 1-click):** ![Case 3A](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/fix/tolaptrinh-293-gioyl-rv/202612281415-1322_case3a_xfrminphieukcb_1click_kb03.png)
+  - **Case 3B (`HospitalPrinter` — `XFrmCapNhatGioKTKCB` chặn cùng phút & gợi ý 1-click):** ![Case 3B](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/fix/tolaptrinh-293-gioyl-rv/202612281415-1323_case3b_xfrmcapnhatgioktkcb_1click_kb03.png)
+  - **Case 4 (Hồi quy ca hợp lệ & đối chiếu `XML01 NGAY_RA=202612281529 > NGAY_YL=1526`, 0 findings):** ![Case 4](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/fix/tolaptrinh-293-gioyl-rv/202612281415-1324_case4_xml01_ngayra_after.png)
+
 ## [v.3.26.1228.3]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612283-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612283-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612283-NasDHSolutions.json)</sup></sup></sub>
 
 ### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng
