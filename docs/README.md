@@ -6,6 +6,32 @@
 
 #
 
+## [v.3.26.1228.1]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612281-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612281-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612281-NasDHSolutions.json)</sup></sup></sub>
+
+### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng
+
+- **Mục đích:** Khắc phục triệt để lỗi tự cập nhật tên ê-kíp và 3 mốc giờ ký số (`+5s/+10s`) khi máy/ê-kíp khác in lại Phiếu `01/KBCB` (PKĐK Nam Phương `96152`). Khi in lần 1 thành công, hệ thống tự động khóa nguyên vẹn ê-kíp (`Người lập bảng kê`, `Kế toán viện phí`) cùng 3 mốc giờ ký (`Người lập BK / Người bệnh / Kế toán VP`) và giờ kết thúc; các lần in lại sau (kể cả trên máy cầm ê-kíp khác) giữ nguyên ê-kíp & giờ ký gốc. Chỉ sau khi **Mở khóa chứng từ** (`FrmMoKhoaCT`) thì lần in lại kế tiếp mới cập nhật sang ê-kíp & giờ mới.
+- **Phạm vi phát hành (4 repo DAG):** `XtraRPT v.3.26.1228.1` → `OTH.XForms v.1.26.1228.1` → `HosPrinter v.3.26.1228.1` → `HospitalPrinter.exe v.3.26.1228.1`.
+- **Yêu cầu CSDL & hiệu năng:** **`Zero-DDL`** (tương thích hoàn toàn **PostgreSQL `9.4+`**, không dùng `ON CONFLICT`, không cần chạy SQL nâng cấp), tái sử dụng bảng sẵn `current.uuid_state` & hàm `current.insert_uuid_state`, **`0` round-trip LAN thêm** (`dain = 0` không chạm `pk_uuid_state` — `0` buffer hit, `0.045 ms`; `dain > 0` đọc qua PK `0.088 ms`).
+- **Ảnh hưởng khách hàng tắt Ê-kíp / CKS:** **`0` ảnh hưởng** — khi tắt đồng thời `cks.phieu01` và `SuDungEKipKySoTheoMay`, hệ thống bỏ qua hoàn toàn (**`0` câu SQL phát sinh**), giữ nguyên quy tắc ký số 3 tầng DH-EMR (`PR #848`).
+
+---
+
+### Phần 2 — Chi tiết thay đổi
+
+- ✨: [Printer | HosPrinter | OTH.XForms | XtraRPT | `PR #854` (`ab6a34b2a1`)] Phát hành `HospitalPrinter.exe v.3.26.1228.1` (tích hợp `XtraRPT v.3.26.1228.1`, `OTH.XForms v.1.26.1228.1`, `HosPrinter v.3.26.1228.1`):
+  - Khóa định danh ổn định UUID v5 trên `current.uuid_state` (`Phieu01EkipLockStore.cs`, `0% PII` trong JSONB), gộp đọc `CASE WHEN COALESCE(t.dain, 0) > 0 THEN (SELECT ...) ELSE '' END` ngay trong truy vấn `dain` tươi (`0` round-trip LAN thêm, `0` buffer hit khi `dain = 0`).
+  - Ghi snapshot (`state = 1`) **chỉ sau khi ký/in thành công** bằng `pg_advisory_xact_lock` + `first-writer-wins` + `current.insert_uuid_state(...)` (100% PG `9.4+`, `0` `ON CONFLICT`).
+  - In lại (`dain > 0 && state == 1`): không chặn máy cầm ê-kíp khác; ưu tiên `TryLayPdfDaKyConHieuLuc` (chặn PDF `[ĐÃ HỦY KÝ]` `trang_thai = 5 / da_huy = true`) lấy PDF gốc đã ký (0 gọi CA) khi Gateway bật kho EMR; nếu tắt kho EMR thì khôi phục nguyên vẹn ê-kíp gốc + 3 mốc giờ ký + `pNgayKetThucTheoGioKyKT`.
+  - Mở khóa chứng từ (`FrmMoKhoaCT.cs`: `btnChon`, `btnExcel`, `setNullNgayInPhieu`): đồng bộ chuyển `current.uuid_state` sang `state = 5` (giữ JSON audit), kể cả khi `cks.phieu01 = 0 && SuDungEKipKySoTheoMay = true`.
+- 🐛: Vá guard `IsTrueBenhAnHoSo` để `NGOAI_TRU` (kể cả BANT thanh toán hàng ngày `bant = 1`) luôn tra đúng `current.psdangky.dain`; tinh chỉnh `attachCts` trên probe `QT10` tương thích máy dùng ê-kíp khác tài khoản đăng nhập (`PR #848`) mà không phá quy tắc 3 tầng DH-EMR; gate `IsCksUrlConfigured()` cho Preview non-CKS.
+- ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/285
+- 📗: Zero-DDL 100%, tương thích PostgreSQL `9.4+` (0 `ON CONFLICT`). `EXPLAIN (ANALYZE, BUFFERS)` trên `tmp_repro_pknp_ekip_2812`: `dain = 0` (`pk_uuid_state never executed`, `shared hit = 1`, `0.045 ms`); `dain > 0` (`pk_uuid_state 0.005 ms`, `shared hit = 2`, `0.088 ms`).
+- 📕: Build Release 3/3 module DAG `0` lỗi, review độc lập chỉ-đọc `0 P0 / 0 P1`, E2E `TC-01..TC-06` (`23/23` assertions PASS, `0% PII`, `HTTP 200`, đủ **3/3 ảnh E2E S3**):
+  - **Tổng hợp Trước/Sau & EXPLAIN (`0% PII`):** ![item317_03_compose_e2e_summary_masked.png](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-317/202612280710-1273_item317_03_compose_e2e_summary_masked.png)
+  - **`FrmInPhieuKCB` — Máy `N88` (`ANH VY 173/169`) in lại ca đã khóa `DANG` (`0% PII`):** ![item317_01_frminphieukcb_ekip_n88_masked.png](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-317/202612280710-1271_item317_01_frminphieukcb_ekip_n88_masked.png)
+  - **`FrmMoKhoaCT` — Mở khóa chứng từ đồng bộ `current.uuid_state` `state = 5` (`0% PII`):** ![item317_02_frmmokhoact_unlock_masked.png](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-317/202612280710-1272_item317_02_frmmokhoact_unlock_masked.png)
+
 ## [v.3.26.1227.2]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612272-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612272-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612272-NasDHSolutions.json)</sup></sup></sub>
 
 ### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng
