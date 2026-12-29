@@ -6,6 +6,25 @@
 
 #
 
+## [v.3.26.1229.3]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612293-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612293-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612293-NasDHSolutions.json)</sup></sup></sub>
+### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng (YEUCAU#1145)
+- **Vị trí trên phần mềm (UI HIS):** `HospitalPrinter.exe` → **Hệ thống → Cấu hình tham số → Tab Dành cho Khoa dược → Nhóm Chức năng mở khóa chứng từ**, **Mở khóa chứng từ (`FrmMoKhoaCT`)**, và **In phiếu KCB (`FrmInPhieuKCB`)**.
+- **Mặc định sau cập nhật:** **TẮT (`0 = Không`)** cho cả 2 tùy chọn mới (`V_HuyKyBangKeKhiMoKhoa`, `V_HuyKyToaThuocKhiMoKhoa`); giữ tương thích ngược nếu đơn vị đã bật `current.system.cks.phieu01 = '1'`.
+- **Yêu cầu CSDL / dịch vụ:** **Zero-DDL 100%** (PostgreSQL `9.4+`, lưu `current.coderun['printer_option']`), `DH.ChuKySo >= v.24.26.1225.3`, không cần sửa NodeJS / `dh-chukyso-go`. Không sửa mã nguồn C# của EXE này.
+- **Wiki hướng dẫn khách hàng:** https://i.dh-his.com/dh-assets/dh-huong-dan/wiki/Printer-Huy-ky-so-khi-mo-khoa-chung-tu-YEUCAU-1145
+- **DAG phát hành:** `OTH.Entity` (`v.1.26.1229.3`) → `OTH.XForms.v.1.0` (`v.1.26.1229.1`) → `OTH.XForms` (`v.1.26.1229.4`) → `HosPrinter` (`v.3.26.1229.2`) → `Printer` (`v.3.26.1229.3`).
+---
+### Phần 2 — Chi tiết thay đổi (YEUCAU#1145)
+- ✨: [Printer | `YEUCAU#1145`] Tích hợp chức năng cấu hình hủy ký số Bảng kê `01/KBCB` và Toa thuốc khi Mở khóa chứng từ (PA A 4 lớp, Zero-DDL, 2 bước hỏi `XMsgBox`, giữ nguyên toa BS ký tại `Prescription.exe`/`Treatment.exe`, chặn cứng `TOATRANG_`). Không sửa mã nguồn C# của EXE này.
+- 🐛: Khắc phục tình trạng in lại phiếu cũ đã ký số sau khi mở khóa chứng từ tại Printer (BV YHCT Cần Thơ `92013`).
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1145
+- 📗: Zero-DDL 100%, tương thích PostgreSQL `9.4+`. `EXPLAIN (ANALYZE, BUFFERS)`: `current.chungtu` + `dmnhanvien` `Index Scan` (`0.276 ms`), `current.uuid_state` fast-path PK O(1).
+- 📕: Tài liệu đặc tả `Mo-ta-he-thong/Printer/Mo-ta-huy-ky-so-khi-mo-khoa-chung-tu-yeucau-1145.md` & ảnh E2E Trước/Sau (`dh-his-bridge v3.31.4`, `0% PII`, 4/4 ảnh S3):
+  - ![XFrmOptionPrinter Before vs After](https://nnotmymmhysawugaoegv.supabase.co/storage/v1/object/public/image-debug/issues/issue-1145/debug-image-printer-xfrmoptionprinter-before-after.png)
+  - ![FrmMoKhoaCT Before vs After](https://nnotmymmhysawugaoegv.supabase.co/storage/v1/object/public/image-debug/issues/issue-1145/debug-image-printer-frmmokhoact-before-after.png)
+  - ![Buoc hoi 1 Toa thuoc](https://nnotmymmhysawugaoegv.supabase.co/storage/v1/object/public/image-debug/issues/issue-1145/debug-image-printer-frmmokhoact-step1-toa.png)
+  - ![Buoc hoi 2 Phieu 01](https://nnotmymmhysawugaoegv.supabase.co/storage/v1/object/public/image-debug/issues/issue-1145/debug-image-printer-frmmokhoact-step2-phieu01.png)
+
 ## [v.3.26.1229.2]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612292-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612292-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612292-NasDHSolutions.json)</sup></sup></sub>
 
 ### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng (TOLAPTRINH#298 · PR #878)
