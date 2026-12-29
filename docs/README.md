@@ -6,6 +6,36 @@
 
 #
 
+## [v.3.26.1229.2]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612292-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612292-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612292-NasDHSolutions.json)</sup></sup></sub>
+
+### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng (TOLAPTRINH#298 · PR #878)
+
+- **Vị trí trên phần mềm (UI HIS):** `HospitalPrinter` → **In phiếu KCB (`FrmInPhieuKCB` — Mẫu `01/KBCB` QĐ 6556/697)**.
+- **Mục đích:** Đóng gói phát hành **`HospitalPrinter.exe v.3.26.1229.2`** tích hợp **`OTH.Adapter.dll v.1.26.1229.2`** (`Item #344` / `e10374` — PKĐK Phương Nam `96148` & toàn hệ thống). Không sửa mã nguồn C# của EXE này.
+- **Yêu cầu CSDL & hiệu năng:** **Zero-DDL 100%** (tương thích **PostgreSQL `9.4+`**). Ghi chú riêng (chưa chạy DDL): `current.qtdieutri` hiện thiếu index `(mabn, maba, makb)`.
+- **Bộ phiên bản tương thích (DAG B4 — `TOLAPTRINH#298` · `PR #878`):**
+  | Thứ tự DAG | Module | Phiên bản trước | Phiên bản mới |
+  | :---: | :--- | :---: | :---: |
+  | 1 | `OTH.Adapter.dll` | `1.26.1229.1` | `1.26.1229.2` |
+  | 2 | `HospitalAdmin.exe` | `3.26.1228.4` | `3.26.1229.0` |
+  | 3 | `Reports.exe` | `3.26.1229.0` | `3.26.1229.1` |
+  | 4 | `HospitalPrinter.exe` (`Printer`) | `3.26.1229.1` | `3.26.1229.2` |
+
+---
+
+### Phần 2 — Chi tiết thay đổi
+
+- ✨: [Printer | `TOLAPTRINH#298` · `PR #878`] Phát hành `HospitalPrinter.exe v.3.26.1229.2` tích hợp `OTH.Adapter.dll v.1.26.1229.2` (vá 5 lỗi `bant=1` / `NGOAI_TRU`: `XML01.LY_DO_VV`, `XML05`, `XML01.MA_DOITUONG_KCB` lần in đầu, `BKChiPhiKCB`, `XML01.MA_LOAI_KCB` QĐ 1804). Không sửa mã nguồn C# của EXE này.
+- 🐛: Khắc phục mất lý do vào viện phòng khám thường (`P24`) khi khám ghép phòng BANT ngày (`P18`), lỗi nối `",;"`, lặp đôi dòng `XML05` (`P18` `10:52` & `10:56`), sót ICD cấp chuyên môn 1 lần in đầu, lẫn dòng `xoa=1` ở `01/KBCB`, và nguy cơ ép nhầm `05`/`08` cho BN có BANT đợt (`bant=0`) xuất riêng hồ sơ ngoại trú.
+- ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/298
+- 📗: Zero-DDL 100%, tương thích PostgreSQL `9.4+`. `EXPLAIN (ANALYZE, BUFFERS)` trên `tmp_repro_pkpn_lydovv_2912`: `sQtdieutri` `0.194 ms` (0 thêm round-trip), `GetQtdieutriBANTMetaRows` `0.042 ms`, `GetdtChandoan_xoa0` `0.067 ms`, `HasICD_capchuyenmon1` `0.141 ms`.
+- 📕: Unit probe `ProbeItem344.exe` **`17/17 PASS, 0 FAIL`**, review độc lập **`0 P0 / 0 P1`**, E2E WinForms MCP Trước vs Sau (`dh-his-bridge v3.31.4`, `makb=2612022635`, `maba=N2026008710`, `0% PII`, **5/5 ảnh S3 `HTTP 200`**):
+  - **Side-by-side `FrmQD3176` Bảng 5 (`XML05` 3 → 2 dòng):** ![Side-by-side Bang 5](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/bridge-debug/202612290352-1168_composed_horizontal_1798516358188.png)
+  - **`FrmQD3176` Bảng 5 BEFORE (3 dòng):** ![Bang 5 BEFORE](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/bridge-debug/202612290352-1166_capture_e2e-rpt-before_1798516324445.png)
+  - **`FrmQD3176` Bảng 5 AFTER (2 dòng):** ![Bang 5 AFTER](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/bridge-debug/202612290352-1167_capture_e2e-rpt-after_1798516324615.png)
+  - **`FrmQD3176` Bảng 1 BEFORE:** ![Bang 1 BEFORE](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/bridge-debug/202612290352-1164_capture_e2e-rpt-before_1798516314057.png)
+  - **`FrmQD3176` Bảng 1 AFTER:** ![Bang 1 AFTER](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/bridge-debug/202612290352-1165_capture_e2e-rpt-after_1798516315956.png)
+
 ## [v.3.26.1229.1]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612291-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612291-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612291-NasDHSolutions.json)</sup></sup></sub>
 ### YEUCAU#1146 — Chức năng chọn lại Kế toán viện phí ký số trên bảng kê chi phí 01/KBCB (Hướng D · Zero-DDL)
 ### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng
