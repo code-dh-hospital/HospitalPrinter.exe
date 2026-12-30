@@ -6,6 +6,29 @@
 
 #
 
+## [v.3.26.1230.4]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612304-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612304-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612304-NasDHSolutions.json)</sup></sup></sub>
+### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng (LOI#1166)
+- **Vị trí trên phần mềm (UI HIS):**
+  - `DHG.Hospital Printer` (`HospitalPrinter.exe`) → **Hệ thống → Cấu hình phiếu 01 theo QĐ6556** (`XFrmBK6556Option`).
+  - Dùng chung với `Prescription.exe` (*Cấu hình hệ thống → Phiếu 01 QĐ 6556*) và `Treatment.exe` (*Hệ thống → Cấu hình phiếu 01 theo QĐ6556*).
+- **Mục đích:** Cập nhật đồng bộ thư viện `OTH.XForms.v.1.0.dll` khắc phục lỗi chưa lưu / tự nhảy lại tùy chọn **Tách chi phí BHYT và ngoài BHYT trên 2 trang in** khi người dùng chọn **Chi phí thuộc BHYT và ngoài BHYT trên cùng 1 trang in** (`vTrangInTheoChiphiBHYT = 0`) cùng **Lấy giá bệnh viện thực tế** (`LayGiaBV = 1`), và tự nạp lại dữ liệu mới nhất từ PostgreSQL khi mở lại form sau lúc đóng bằng `[X]`.
+- **Yêu cầu CSDL & dịch vụ:** **Zero-DDL 100%** (tương thích PostgreSQL `9.4+`, không thay đổi cấu trúc bảng/cột/index, giữ nguyên JSON `current.coderun` khóa `printer_bk6556_option`).
+- **Thứ tự phát hành (DAG):** `OTH.XForms.v.1.0.dll` → `HospitalPrinter.exe`, `Prescription.exe`, `Treatment.exe`.
+---
+### Phần 2 — Chi tiết thay đổi
+- ✨: [Printer | `LOI#1166`] Dồn nhật ký cập nhật thư viện dùng chung `OTH.XForms.v.1.0.dll` (`XFrmBK6556Option`) hỗ trợ lưu & đồng bộ chính xác tùy chọn `LayGiaBV` và `vTrangInTheoChiphiBHYT` (bằng cả chuột và `Alt+L`, đóng bằng nút **Đóng** lẫn `[X]`).
+- 🐛: Khắc phục lỗi khi chọn *Chi phí thuộc BHYT và ngoài BHYT trên cùng 1 trang in* (`CungTrangIn = 0`) và nhấn Lưu/mở lại bị tự nhảy về *Tách chi phí BHYT và ngoài BHYT trên 2 trang in* (`KhacTrangIn = 1`), đồng thời khôi phục đúng `Enabled` khi bấm **Bỏ qua** sau lúc chọn `LayGiaBH`.
+- ☑: https://i.dh-his.com/hdhiswork/LOI/issues/1166
+- 📗: Zero-DDL 100% (`EXPLAIN ANALYZE` bảng `current.coderun` trên 4 CSDL / PG `9.4.26`, `11.5`, `11.19`: `0.018–0.178 ms`, SQL trace: đúng `1 UPDATE` + `1 SELECT`, `0` lỗi PG). Thực hiện theo mô tả [Mo-ta-loi-1166-luu-option-trang-in-phieu-01bv.md](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/Printer/Mo-ta-loi-1166-luu-option-trang-in-phieu-01bv.md)
+- 📕: Review độc lập chỉ-đọc lần #1 & #2 đạt **PASS (`0 P0 / 0 P1 / 0 P2`)**; kiểm thử E2E đa CSDL qua MCP `dh-his-bridge v3.31.6` trên 2 DB bệnh viện (`79426` PG `11.5` & `92006` PG `11.19`, `0% PII`, `blockSigning = true`, `eInvoiceMode = "block"`) đạt đủ Case 1–3, đồng bộ 3 phân hệ (`Printer`, `Prescription`, `Treatment`) và **in Bảng kê `01/KBCB` (QĐ 697/6556)** thực tế (gộp 1 trang `1.764.640 đ` vs tách 2 trang `1.464.640 đ` + `PHIẾU THU PHÍ 300.000 đ`):
+  - **Đối chiếu TRƯỚC / SAU trên `HospitalPrinter.exe`:** ![Before/After Printer XFrmBK6556Option](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-1166/202612300358-375_debug-image-printer-xfrmbk6556option-before-after-loi1166.png)
+  - **Kiểm chứng SAU sửa & đồng bộ `[X]` trên `Prescription.exe`:** ![After Prescription XFrmBK6556Option](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-1166/202612300358-debug-image-prescription-xfrmbk6556option-after-clean.png)
+  - **Kiểm chứng phân hệ thứ 3 `Treatment.exe` (đồng bộ `CungTrangIn=0` & khóa mờ `LayGiaBH=0`):** ![Treatment Sync and Lock](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-1166/202612300639-387_debug-image-treatment-xfrmbk6556option-sync-lock-loi1166.png)
+  - **Kiểm chứng in Bảng kê `01/KBCB` (QĐ 697/6556): Gộp 1 trang vs Tách 2 trang (0% PII):** ![Bang ke 01/KBCB Merged vs Split](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-1166/202612300639-386_debug-image-bangke01kbcb-cungtrangin-vs-khactrangin-loi1166.png)
+  - **Kiểm chứng DB #2 (BVĐK KV Cái Răng `92006`, PG `11.19`):** ![DB2 Cai Rang PG 11.19](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-1166/202612300646-392_debug-image-db2-cairang-pg1119-printer-prescription-sync-loi1166.png)
+
+<<<<<<< HEAD
+
 ## [v.3.26.1230.3]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612303-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612303-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612303-NasDHSolutions.json)</sup></sup></sub>
 ### [TOLAPTRINH#295] Phát hành B4 `HospitalPrinter.exe` đồng bộ ký số EMR 3 tầng (`XtraRPT v.3.26.1230.1`, `DH.ChuKySo v.24.26.1230.0`, `OTH.XForms v.1.26.1230.1`)
 ### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng
