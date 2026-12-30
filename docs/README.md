@@ -6,6 +6,82 @@
 
 #
 
+## [v.3.26.1230.6]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612306-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612306-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612306-NasDHSolutions.json)</sup></sup></sub>
+
+### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng
+
+- **Vị trí trên phần mềm (UI HIS):**
+  - **Cấu hình bật/tắt Option:** `DHG.Hospital Printer` (`HospitalPrinter.exe`) hoặc `HospitalAdmin.exe` → **Hệ thống → Tùy chọn sử dụng module Printer** (`XFrmOptionPrinter`) → Tab **Cấu hình chung** → Nhóm **Bảng kê → Kê toa tổng hợp: Lọc Nhân viên thu & Menu in mẫu tự thiết kế động (YEUCAU#1170)** (có link mở thẳng bài Wiki hướng dẫn ngay bên dưới Option, bấm được cả ở chế độ Xem).
+  - **Màn hình nghiệp vụ:** `DHG.Hospital Printer` → **Bảng kê → Kê toa tổng hợp** (`FrmTKXuatKhamBenh`, Tab 1: *Theo hóa đơn*, *Theo sản phẩm*, *Theo sản phẩm chi tiết*).
+- **Mục đích nghiệp vụ (`YEUCAU#1170` · `PR #910`):**
+  1. **Option bật/tắt an toàn — Mặc định TẮT (`0`):** Key JSON `V_KeToaTongHop_LocNVThuVaMauInDong` trong `current.coderun` (`code = 'printer_option'`). Khi TẮT (mặc định), giữ nguyên **100%** giao diện & mẫu in Crystal hiện tại.
+  2. **Bộ lọc Nhân viên thu dùng `LEFT JOIN LATERAL` + Lọc `Chưa lập phiếu thu` + Dấu hiệu nhận biết:** Không làm mất thuốc/hóa đơn chưa thu tiền hay lệch tổng tiền; bảo toàn trọn nhóm BANT (join theo `tc.soct = a.soctvp AND tc.mabn = a.mabn AND coalesce(tc.xoa, 0) = 0`, tuyệt đối không join `tc.makb = a.makh`); dropdown đa chọn chỉ nạp tài khoản phát sinh phiếu thu thực tế trong kỳ (`< 15 ms`), kèm mục **`Chưa lập phiếu thu`** (`__CHUA_LAP_PT__`), không bị khóa ở radio `Chưa in`; tô nền vàng nhạt & hiện cột `NV thu`, `Tên NV thu`, `Số PT`, `SL/TT chưa lập PT`, `Trạng thái PT` (`Đã lập PT` / `Thiếu PT` / `Chưa lập PT`) trên cả 3 tab lưới; bỏ dead join `x` & lọc ngày SARGable giúp tốc độ `Cả tháng` giảm từ `2,479 ms` xuống **`172.99 ms`** (**14.3× nhanh hơn**).
+  3. **Đa mẫu in tự thiết kế động (`XtraRPT`):** Tái dùng `ReportDynamicMenuHelper` + `FrmCauHinhMauIn` (`0` thay đổi `XtraRPT.dll`) gắn vào mũi tên **`In ▾`** với 3 `baseReportKey` tách biệt (`Printer_BK_KeToaTongHop_SP`, `Printer_BK_KeToaTongHop_HD`, `Printer_BK_KeToaTongHop_SPCT`). Click trực tiếp nút **`In`** vẫn mở Crystal cũ; `In ▾` hỗ trợ thêm không giới hạn mẫu tùy chỉnh, đổi tên menu, mở End-User Designer (sửa tiêu đề, bỏ cột `0`, căn lề, chữ ký), WYSIWYG 100% theo dòng đang lọc trên lưới, 0% trắng trang lần mở đầu.
+- **Cách bật nhanh cho bệnh viện có nhu cầu:**
+  1. Cập nhật đồng bộ đủ 4 module theo bảng phiên bản bên dưới.
+  2. Vào **Hệ thống → Tùy chọn sử dụng module Printer** → Tab **Cấu hình chung** → bấm **Chỉnh** → chọn **`Bật lọc Nhân viên thu và menu In mẫu tự thiết kế động (Kê toa tổng hợp)`** → bấm **Lưu**.
+  3. Mở lại **Bảng kê → Kê toa tổng hợp**, dùng bộ lọc **Chọn NV thu** và bấm mũi tên **`In ▾ → Cấu hình / Thêm mẫu in tự thiết kế...`** (tài khoản quản trị) để thêm/nhập nhanh các file `.repx` đính kèm bên dưới.
+- **Yêu cầu CSDL:** **`Zero-DDL 100%`** — tương thích PostgreSQL `9.4+`, không thêm bảng, cột, index hay chạy script nâng cấp.
+- **Tài liệu hướng dẫn (Wiki):** [Hướng dẫn lọc NV thu & cấu hình mẫu in động Kê toa tổng hợp (YEUCAU#1170)](https://i.dh-his.com/dh-assets/dh-huong-dan/wiki/Printer-Ke-toa-tong-hop-NV-thu-Mau-in-dong-YEUCAU-1170)
+- **Bảng phiên bản DLL/EXE tương thích (DAG 4 repo — `YEUCAU#1170` · `PR #910`):**
+
+| Tầng | Module | Tập tin | Phiên bản cũ (GH) | Phiên bản mới |
+| :---: | :--- | :--- | :---: | :---: |
+| 1 | `OTH.Entity` | `OTH.Entity.dll` | `1.26.1230.2` | **`1.26.1230.3`** |
+| 2 | `OTH.XForms.v.1.0` | `OTH.XForms.v.1.0.dll` | `1.26.1230.2` | **`1.26.1230.3`** |
+| 3 | `HosPrinter.BangKe` | `HosPrinter.BangKe.dll` | `3.26.1230.0` | **`3.26.1230.1`** |
+| 4 | `Printer` | `HospitalPrinter.exe` | `3.26.1230.5` | **`3.26.1230.6`** |
+
+- **Danh sách đầy đủ 5 file mẫu `.repx` sẵn sàng triển khai nhanh (S3 `0% PII`, đã kiểm tra `LoadLayoutFromXml` & `HTTP 200`):**
+  *(Cách nhập nhanh cho triển khai: mở `Kê toa tổng hợp` → chọn đúng Tab tương ứng → bấm **`In ▾ → Cấu hình / Thêm mẫu in tự thiết kế...`** → tạo/chọn mẫu → bấm **`Thiết kế mẫu`** → trên thanh công cụ Designer chọn **`Load from file`** → chọn file `.repx` vừa tải → bấm **`Save`**.)*
+
+| STT | Tên file `.repx` | `baseReportKey` / Tab áp dụng | Mô tả mẫu in | Dung lượng | Link tải S3 (`HTTP 200`) |
+| :-: | :--- | :--- | :--- | --: | :--- |
+| 1 | `XRptTKXuatKhamBenhSP_MacDinh.repx` | `Printer_BK_KeToaTongHop_SP` (*Theo sản phẩm*) | Mẫu chuẩn A4 ngang đầy đủ 17 cột (BHYT, TE, MP, Thu phí, Cộng, TT Chưa PT, Trạng thái PT) | `24,553 B` | [Tải XRptTKXuatKhamBenhSP_MacDinh.repx](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1170/202612301204-XRptTKXuatKhamBenhSP_MacDinh.repx) |
+| 2 | `XRptTKXuatKhamBenhHD_MacDinh.repx` | `Printer_BK_KeToaTongHop_HD` (*Theo hóa đơn*) | Mẫu chuẩn A4 ngang theo hóa đơn (gồm nhóm Xuất + Loại toa, NV in, NV thu, Trạng thái PT) | `18,029 B` | [Tải XRptTKXuatKhamBenhHD_MacDinh.repx](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1170/202612301204-XRptTKXuatKhamBenhHD_MacDinh.repx) |
+| 3 | `XRptTKXuatKhamBenhSPCT_MacDinh.repx` | `Printer_BK_KeToaTongHop_SPCT` (*Theo SP chi tiết*) | Mẫu chuẩn A4 ngang giữ trọn chi tiết Số HĐ, Ngày HĐ, Mã BN/KH, Tiền HĐ, Số PT, NV thu, Trạng thái PT | `17,877 B` | [Tải XRptTKXuatKhamBenhSPCT_MacDinh.repx](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1170/202612301204-XRptTKXuatKhamBenhSPCT_MacDinh.repx) |
+| 4 | `XRptTKXuatKhamBenhSP_A4BoCot0.repx` | `Printer_BK_KeToaTongHop_SP` (*Theo sản phẩm — tùy chỉnh Nhà thuốc*) | Mẫu A4 Nhà thuốc gọn 11 cột đã sửa tiêu đề & **xóa 6 cột `0`** (`SL/TT BHYT`, `SL/TT TE`, `SL/TT MP`), giữ đủ `Thu phí`, `Cộng`, `TT Chưa PT`, `Trạng thái PT` (khớp video E2E) | `17,565 B` | [Tải XRptTKXuatKhamBenhSP_A4BoCot0.repx](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1170/202612301204-XRptTKXuatKhamBenhSP_A4BoCot0.repx) |
+| 5 | `XRptTKXuatKhamBenhSP_DoiSoatNVThu.repx` | `Printer_BK_KeToaTongHop_SP` (*Theo sản phẩm — tùy chỉnh Đối soát NV thu*) | Mẫu mở rộng đối soát theo NV thu tạo từ mẫu chuẩn Theo sản phẩm (khớp mẫu thứ 2 trong video E2E, giữ đủ cột `TT Chưa PT` & `Trạng thái PT`) | `24,553 B` | [Tải XRptTKXuatKhamBenhSP_DoiSoatNVThu.repx](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1170/202612301204-XRptTKXuatKhamBenhSP_DoiSoatNVThu.repx) |
+
+---
+
+### Phần 2 — Chi tiết thay đổi
+
+- ✨: [YEUCAU#1170 | PR #910 | Printer] Đóng gói phát hành HospitalPrinter.exe đồng bộ chuỗi 3 DLL mới (OTH.Entity v1.26.1230.3, OTH.XForms.v.1.0 v1.26.1230.3, HosPrinter.BangKe v3.26.1230.1): bật/tắt Option an toàn mặc định TẮT (0) + hyperlink Wiki ngay cạnh Option, bộ lọc Nhân viên thu LEFT JOIN + Chưa lập phiếu thu + đánh dấu vàng nhạt trên cả 3 tab Kê toa tổng hợp, và menu đa mẫu in tự thiết kế động XtraRPT (kèm bộ 5 file .repx triển khai nhanh).
+- 🐛: [YEUCAU#1170 | PR #910 | Printer] Bảo toàn 100% giao diện & mẫu in Crystal khi Option TẮT (0), tối ưu tốc độ Kê toa tổng hợp Cả tháng từ 2,479 ms xuống 172.99 ms (Zero-DDL, PG 9.4+), bảo toàn trọn 59 dòng BANT và giữ nguyên BuildXblDaInCondition (YEUCAU#1162).
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1170
+- 📗: Zero-DDL 100% (PostgreSQL `9.4+`, không tạo/sửa bảng, cột, index; dùng sẵn `current.coderun['printer_option']` và `current.xtrareports`). `EXPLAIN (ANALYZE, BUFFERS)` trên `db_vienydhdt_122026:5433` (PG `11.5`, `mabvbh=79426`): `SP_XuatKhamBenh` Cả tháng `12/2026` kho `13` đạt **`172.99 ms`** (giảm 14.3× từ `2,479 ms`), lọc `NV thu = admin` `87.32 ms`, lọc `Chưa lập phiếu thu` `75.40 ms`; `HD_XuatKhamBenh` 1 ngày `14.04 ms` (`Index Scan pshdxn_idx2` + `Index Only Scan thuchi_idx_fees`), Cả tháng `110.56 ms`; `GetDsNhanVienThu` `11.15 ms`; cross-check PG `9.4.26` (`192.168.50.79:5436`) đạt `42 ms`, `0` lỗi cú pháp/`42703`/`42P01`.
+- 📕: E2E WinForms MCP (`dh-his-bridge`) PASS toàn bộ Case 1, 2a–2f, 3 (`uiThreadExceptionCount = 0`), review độc lập chỉ-đọc đã vá dứt điểm toàn bộ `2 P1` + `4 P2`, `0% PII`, toàn bộ **1 video MP4 + 21/21 ảnh S3 + 5/5 file `.repx` đã xác thực `HTTP 200`**:
+  - 🎬 **Video E2E có overlay (`yc1170_e2e_demo.mp4` · 2.58 MB):** [Xem/Tải video E2E](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1170/202612301119-yc1170_e2e_demo.mp4)
+  - 📄 **Bộ 5 file `.repx` S3 triển khai nhanh:**
+    - [XRptTKXuatKhamBenhSP_MacDinh.repx](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1170/202612301204-XRptTKXuatKhamBenhSP_MacDinh.repx)
+    - [XRptTKXuatKhamBenhHD_MacDinh.repx](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1170/202612301204-XRptTKXuatKhamBenhHD_MacDinh.repx)
+    - [XRptTKXuatKhamBenhSPCT_MacDinh.repx](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1170/202612301204-XRptTKXuatKhamBenhSPCT_MacDinh.repx)
+    - [XRptTKXuatKhamBenhSP_A4BoCot0.repx](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1170/202612301204-XRptTKXuatKhamBenhSP_A4BoCot0.repx)
+    - [XRptTKXuatKhamBenhSP_DoiSoatNVThu.repx](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1170/202612301204-XRptTKXuatKhamBenhSP_DoiSoatNVThu.repx)
+  - 🖼️ **21/21 ảnh kiểm chứng E2E (`0% PII`):**
+    1. ![Case 1 — Option TẮT + Hyperlink Wiki](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1170/202612301106-1491_yc1170_case1_option_off.png)
+    2. ![Case 1 — Kê toa tổng hợp khi Option TẮT](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1170/202612301107-1492_yc1170_case1_kttonghop_off.png)
+    3. ![Case 2 — Bật Option trên XFrmOptionPrinter](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1170/202612301108-1494_yc1170_case2_option_on.png)
+    4. ![Case 2a — Option BẬT LEFT JOIN Tab Theo hóa đơn](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1170/202612301108-1495_yc1170_case2a_hd_all.png)
+    5. ![Case 2a — Option BẬT LEFT JOIN Tab Theo sản phẩm](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1170/202612301108-1496_yc1170_case2a_sp_all.png)
+    6. ![Case 2a — Option BẬT LEFT JOIN Tab Theo SP chi tiết](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1170/202612301108-1497_yc1170_case2a_spct_all.png)
+    7. ![Case 2b — Lọc Chưa lập phiếu thu (3 HĐ vàng nhạt)](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1170/202612301109-1499_yc1170_case2b_chua_lap_pt_expanded.png)
+    8. ![Case 2c — Lọc NV thu = admin (348 HĐ)](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1170/202612301109-1500_yc1170_case2c_hd_admin.png)
+    9. ![Case 2d — Kết hợp NV in = vdtrong AND NV thu = admin (250 HĐ)](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1170/202612301111-1501_capture_qa-yc1170-03_1798629081926.png)
+    10. ![Case 2e — Preview lần đầu mẫu mặc định Theo sản phẩm](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1170/202612301111-1502_yc1170_case2e_default_sp_preview.png)
+    11. ![Case 2e — FrmCauHinhMauIn thêm 2 mẫu tùy chỉnh](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1170/202612301112-1503_capture_qa-yc1170-03_1798629144472.png)
+    12. ![Case 2e — XRDesignForm sửa tiêu đề và bỏ 6 cột 0](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1170/202612301115-1504_yc1170_case2e_xr_designer_edited.png)
+    13. ![Case 2e — Dropdown In hiện đủ 2 mẫu động sau khi mở lại form](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1170/202612301116-1505_yc1170_case2e_dropdown_2mau.png)
+    14. ![Case 2e — Preview Mẫu A4 Nhà thuốc bỏ cột 0](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1170/202612301117-1506_yc1170_case2e_custom_sp_preview.png)
+    15. ![Case 2e — Preview mẫu động Tab Theo SP chi tiết](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1170/202612301120-1511_yc1170_case2e_spct_preview.png)
+    16. ![Case 2e — Preview mẫu động Tab Theo hóa đơn](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1170/202612301136-1517_yc1170_case2e_hd_preview_v2.png)
+    17. ![Case 2e — FrmCauHinhMauIn sau khi xóa mẫu phụ](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1170/202612301118-1509_capture_qa-yc1170-03_1798629498023.png)
+    18. ![Case 2f — WYSIWYG lọc Mshh AC11 in đúng 2 dòng](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1170/202612301117-1507_yc1170_case2f_wysiwyg.png)
+    19. ![Case 3 — BANT Cả tháng + NV thu admin](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1170/202612301121-1514_capture_qa-yc1170-03_1798629711124.png)
+    20. ![Case 3 — Chưa in + NV thu admin](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1170/202612301122-1515_capture_qa-yc1170-03_1798629733151.png)
+    21. ![Case 3 — Kho 14 Kho Dược BHYT (Đã lập PT / Thiếu PT / Chưa lập PT)](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1170/202612301123-1516_capture_qa-yc1170-03_1798629823365.png)
+
 ## [v.3.26.1230.5]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612305-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612305-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612305-NasDHSolutions.json)</sup></sup></sub>
 
 ### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng
