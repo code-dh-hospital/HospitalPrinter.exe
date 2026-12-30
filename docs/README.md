@@ -6,6 +6,66 @@
 
 #
 
+## [v.3.26.1230.5]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612305-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612305-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612305-NasDHSolutions.json)</sup></sup></sub>
+
+### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng
+
+- **Vị trí trên phần mềm (UI HIS):**
+  - **In phiếu KCB / Bảng kê chi phí 01/KBCB & Mở khóa chứng từ:** `HospitalPrinter.exe` → **In phiếu KCB** (`FrmInPhieuKCB` — menu in lại / ký số / **Mở khóa chứng từ** / **Hủy ký số Phiếu 01**), **Khám bệnh** / **Điều trị** / **CLS** dùng chung thư viện `XtraRPT.dll`, `DH.ChuKySo.dll`, `OTH.dll`, `OTH.XForms.dll`, `HosPrinter.dll`.
+  - **Giấy ra viện Bệnh án ngoại trú (BANT):** `Prescription.exe` → **Khám bệnh / Bệnh án ngoại trú** (`FrmTKBANTChung`, `FrmTKBANTPHCN`, `FrmTKBANTRHM`, `FrmTKBANTYHCT`) → **In Giấy ra viện / Ký số**.
+  - **Thiết kế & kiểm tra mẫu báo cáo:** **Report Designer** (`OTH.dll` — preset `Prescription_GiayRaVien` và công cụ kiểm tra mẫu `DesignerTemplateValidator`).
+- **Phạm vi phát hành này (`Printer v.3.26.1230.5`):** Phát hành `HospitalPrinter.exe` đồng bộ toàn chuỗi DLL mới (`DH.ChuKySo 24.26.1230.1`, `XtraRPT 3.26.1230.2`, `OTH 1.26.1230.0`, `OTH.XForms 1.26.1230.2`, `HosPrinter 3.26.1230.2`) phục vụ `PR #900` (`TOLAPTRINH#309`) & `PR #901` (`TOLAPTRINH#308`).
+- **Mục đích nghiệp vụ:**
+  1. **Tự chữa lệch trạng thái in lại thông minh & đồng bộ hủy ký số (`PR #900` / `TOLAPTRINH#309`):** Khi phiếu đã bị hủy/thu hồi/từ chối trên Web EMR (`trang_thai ∈ {3, 4, 5}` hoặc `da_huy = true`), hệ thống không còn mở nhầm PDF `[ĐÃ HỦY KÝ]`, không bung popup *"chưa có mã đối chiếu nội dung"* cho phiếu cũ, tự động cập nhật `current.uuid_state.state = 5`, xóa cache và chuyển thẳng sang ký mới; khi mất mạng/HTTP `5xx`/timeout tuyệt đối không ghi nhầm `state = 5`; xử lý idempotent khi đua trạng thái `HUYKY` trả `SAI_TRANG_THAI (4/5)` hoặc `KHONG_TIM_THAY`; đồng bộ mở khóa UUID v5 & hủy trạng thái UUID v7 trên Phiếu 01 (`HuyKySoPhieu01TatCa`).
+  2. **Chuẩn hóa người ký Giấy ra viện BANT & chặn marker rỗng (`PR #901` / `TOLAPTRINH#308`):** Quy đổi bắt buộc `taikhoan → manv` trên 4 form BANT (`Chung`, `PHCN`, `RHM`, `YHCT`) và `ClsDhEmrOutpatientHelper`; truyền đủ `Parameters.manv_truongkhoa`, `Parameters.manv_giamdoc` và `DataSet("GiayRaVienBANT")` đồng nhất; không nhồi bác sĩ điều trị vào slot `<<SIGN>>` của Giấy ra viện; chặn rõ ràng marker động evaluate rỗng (`<<SIGN:1:>>`, `<<SIGN:2:>>`) bằng `XMsgBox.Warn` và **escape HTML** (`WebUtility.HtmlEncode`) để thông báo hiển thị nguyên văn `<<SIGN:178>>` thay vì `[ >]`.
+- **Yêu cầu CSDL:** **`Zero-DDL 100%`** — tương thích PostgreSQL `9.4+`, không thêm/sửa bảng, cột, index hay hàm SQL.
+- **Hành vi mặc định an toàn cho 3 nhóm khách hàng:**
+  - **Nhóm 1 — Đang tắt ký số / tắt `SmartReprint` / nút mặc định `In toa thuốc + Mẫu BHYT ▼` (`Enabled = false`):** Giữ nguyên 100% luồng cũ, `0` thay đổi hành vi, `0` phát sinh thao tác thêm.
+  - **Nhóm 2 — Đang bật ký số / `SmartReprint` / Phiếu 01 & mẫu Giấy ra viện cũ (`77154`):** Tự động chữa lệch trạng thái `3/4/5` an toàn khi Gateway xác nhận rõ; mẫu cũ `[TruongKhoa.manv_truongkhoa]` / `[NguoiDaiDien.manv_nguoidaidien]` tự nhận đúng `manv` và họ tên từ `DataSet("GiayRaVienBANT")`.
+  - **Nhóm 3 — Đang bật ký theo quy trình nhiều cấp (`EMR_KY_THEO_QUY_TRINH`) / mẫu chuẩn mới:** Preset `Prescription_GiayRaVien` dùng `<<SIGN:1:[Parameters.manv_truongkhoa]>>` + `<<SIGN:2:[Parameters.manv_giamdoc]>>`, truyền đúng `manv` chuẩn theo thứ tự `1 → 2` và cảnh báo `TRAP_11` / `TRAP_12` trên mẫu lỗi.
+- **Bảng phiên bản tương thích (DAG 10 repo — phát hành chung 1 bản `XtraRPT.dll`):**
+  | Tầng | Module | Phiên bản mới |
+  | :---: | :--- | :--- |
+  | DLL 1 | `DH.ChuKySo.dll` | `24.26.1230.1` |
+  | DLL 2 | `XtraRPT.dll` | `3.26.1230.2` |
+  | DLL 3 | `OTH.dll` | `1.26.1230.0` |
+  | DLL 3 | `OTH.XForms.dll` | `1.26.1230.2` |
+  | DLL 4 | `HosPrinter.dll` | `3.26.1230.2` |
+  | EXE | `HospitalPrinter.exe` (`Printer`) | `3.26.1230.5` |
+  | EXE | `Prescription.exe` (`Prescription`) | `3.26.1230.4` |
+  | EXE | `Treatment.exe` (`Treatment`) | `4.26.1230.3` |
+  | EXE | `Diagnose.exe` (`Diagnose`) | `3.26.1230.3` |
+  | EXE | `DH.Laboratory.exe` (`Laboratory`) | `3.26.1230.0` |
+- **Tài liệu hướng dẫn:** [Wiki hướng dẫn](https://i.dh-his.com/dh-assets/dh-huong-dan)
+
+---
+
+### Phần 2 — Chi tiết thay đổi
+
+- ✨: [TOLAPTRINH#309 | PR #900] Bổ sung `XemTaiLieuResult`, `XemTaiLieuChiTiet(..., layTep)` và `LayPdfDaKyConHieuLuc(...)` trong `DH.ChuKySo/CallAPI.cs` (giữ nguyên chữ ký cũ `XemTaiLieu`/`LayPdfDaKy` đảm bảo tương thích nhị phân); tự chữa lệch trạng thái `3/4/5` trong `UnifiedPrintSignCoordinator.cs` (không ghi nhầm `state = 5` khi HTTP `5xx`/timeout); xử lý idempotent `KHONG_TIM_THAY`/`SAI_TRANG_THAI (4/5)` và quyền `moKhoaKhacEkip` trong `ClsXtraRPT.SignVerification.cs`; đồng bộ hủy UUID v7 trong `OTH.XForms/HosPrinter/callForm.cs` và `HosPrinter/Classes/MoKhoaHuyKySoHelper.cs`.
+- 🐛: [TOLAPTRINH#308 | PR #901] Chuẩn hóa quy đổi `taikhoan → manv`, truyền đủ `Parameters.manv_truongkhoa`/`manv_giamdoc` và `DataSet("GiayRaVienBANT")` trên 4 form `FrmTKBANTChung`/`PHCN`/`RHM`/`YHCT` và `ClsDhEmrOutpatientHelper.cs`; chặn marker động evaluate rỗng `<<SIGN:n:>>` bằng `XMsgBox.Warn` trong `ClsXtraRPT.SignBrickExtractor.cs`/`ClsXtraRPT.chukyso.cs`; cập nhật preset & validator (`TRAP_11`/`TRAP_12`) trong `OTH/ClsXtraRPT/DesignerTools/`; escape HTML (`WebUtility.HtmlEncode`) cho marker `<<SIGN:...>>` trong `XFrmMsgBox` (`c2621226d`) để `<<SIGN:178>>` hiển thị nguyên văn thay vì `[ >]`.
+- ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/308
+- ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/309
+- 📗: Zero-DDL 100% — tương thích PostgreSQL `9.4+`, không thêm/sửa bảng, cột hay SQL nâng cấp; tái sử dụng `current.uuid_state` và `current.dmcts` hiện hữu.
+- 📕: E2E ký số thật `0% PII`, `15/15` ảnh S3 `HTTP 200` (bucket `ohau27.08` & `votranh415`), `outboundGuard` 100% host test `192.168.50.88:5441` (`0` traffic CA/HĐĐT prod):
+  - **PR #900 / TOLAPTRINH#309 (8 ảnh):**
+  - ![SC3 legacy rec==null OK](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-item-378-realsign/202612300811-988_sc3_legacy_rec_null_ok_clean.png)
+  - ![SC4 mokhoact before](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-item-378-realsign/202612300811-989_sc4_mokhoact_before.png)
+  - ![SC4 resigned after unlock](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-item-378-realsign/202612300811-991_sc4_resigned_after_unlock_clean.png)
+  - ![SC5 mokhoa confirm popup](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-item-378-realsign/202612300811-992_sc5_mokhoa_confirm_popup_clean.png)
+  - ![SC5 resigned after race](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-item-378-realsign/202612300811-993_sc5_resigned_after_race_clean.png)
+  - ![SC6 PDF real signatures v2](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-item-378-realsign/202612300811-996_sc6_pdf_real_signatures_v2_clean.png)
+  - ![Item 378 printer regression v1](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/bridge-debug/202612300740-capture_item378-printer_1798616091941.png)
+  - ![Item 378 printer regression v2](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/bridge-debug/202612300740-capture_item378-printer-v2_1798616389464.png)
+  - **PR #901 / TOLAPTRINH#308 (7 ảnh):**
+  - ![Item 374 real S1](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/bridge-debug/202612300851-732_capture_item374-real_1798620641794.png)
+  - ![Item 374 real S2](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/bridge-debug/202612300856-734_capture_item374-real_1798620998816.png)
+  - ![Item 374 r2fresh S3](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/bridge-debug/202612300822-730_capture_item374-r2fresh_1798618951129.png)
+  - ![Item 374 real S4](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/bridge-debug/202612300858-735_capture_item374-real_1798621115306.png)
+  - ![Item 374 pre 1](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/bridge-debug/202612300751-capture_item374-pre_1798617080098.png)
+  - ![Item 374 pre 2](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/bridge-debug/202612300752-capture_item374-pre_1798617113582.png)
+  - ![Item 374 77154 bound synthetic](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/bridge-debug/202612300751-giayravien_77154_bound_synthetic.png)
+
 ## [v.3.26.1230.4]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612304-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612304-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612304-NasDHSolutions.json)</sup></sup></sub>
 ### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng (LOI#1166)
 - **Vị trí trên phần mềm (UI HIS):**
