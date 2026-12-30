@@ -6,6 +6,61 @@
 
 #
 
+## [v.3.26.1231.1]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612311-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612311-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612311-NasDHSolutions.json)</sup></sup></sub>
+
+### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng
+
+- **Vị trí trên phần mềm (UI HIS):**
+  - **Nhà thuốc (`HospitalPrinter.exe`):** **Quản lý in toa** → **In phiếu KCB** (`FrmInPhieuKCB`) → chọn **Bệnh án Ng.Trú** (`rdoBANT`) hoặc **KCB ngoại trú** (kể cả BANT theo ngày `bant=1` lệch ngày toa, toa xuất viện `toaxv=1`) → bấm **In toa thuốc + Mẫu BHYT** (`btnIn`); hoặc **Xuất bán lẻ** (`FrmXKXuatBL`) → bấm **In** (`btnInan`). Khi bật tùy chọn **`V_BanLe_MoVienPhiKhiIn`** (`1`: Mở & lập chưa lưu, `2`: Tự lập, lưu & hiện VietQR), hệ thống mở thẳng màn hình **Thu phí nhà thuốc [Khóa đúng 1 bệnh nhân]** (`FrmCPhiBenhNhan`).
+  - **Viện phí độc lập (`Fees.exe`):** **Thu phí ngoại trú / Nhà thuốc** (`FrmCPhiBenhNhan`) giữ nguyên 100% SQL và hành vi tìm kiếm/chuyển bệnh nhân như trước (không khóa).
+- **Mục đích nghiệp vụ:**
+  1. **Khắc phục lỗi không tìm thấy bệnh nhân Bệnh án ngoại trú (BANT) khi mở Viện phí nhà thuốc từ Printer (`#74787`):** Trước đây khi chọn **Bệnh án Ng.Trú** (`rdoBANT`), Printer truyền mã bệnh án (`maba`) vào `MaKB`, trong khi 4 hàm lọc/chọn dòng trên `FrmCPhiBenhNhan` chỉ so sánh `makb` khiến lưới rỗng `0/0` và báo lỗi *"Không tìm thấy bệnh nhân/phiếu"*. Bản cập nhật khớp đồng thời cả `makb` và `maba`, tự chọn đúng nhóm đối tượng (`BHYT, Trẻ em` / `Thu phí`) + `Tất cả`, ưu tiên dòng chưa thu (`dathu = 0`) và tự nạp đầy đủ thuốc nhà thuốc chưa thu.
+  2. **Tối ưu hiệu năng lọc đúng 1 bệnh nhân ăn index Zero-DDL:** Đẩy bộ lọc 1 BN (`SinglePatientFilterMaBN`, `SinglePatientFilterMaKB`, `SinglePatientFilterIsBanLe`) trực tiếp xuống `GetDsBenhNhan` (`HosFees.DataAccess`), tách riêng nhánh bán lẻ (`xbl`: `0.166 ms / 14 buffers`) và nhánh `xbb` (`0.969 ms / 60 buffers`, `0 Seq Scan` — giảm ~60 lần thời gian và ~424 lần buffers so với `Seq Scan on psdangky` cũ `58.483 ms / 25,457 buffers`), đồng thời cứu triệt để các ca BANT theo ngày (`bant = 1`) có ngày toa thuốc lệch ngày khám (`ngayhd != kb.ngaykcb`) và ca vắt tháng/giao thừa `31/12 → 01/01`.
+  3. **Khắc phục truy vấn kiểm tra `madvhd` cho BANT trên `FrmInPhieuKCB`:** Mở rộng điều kiện `WHERE (makb={1} OR maba={1}) AND mabn={2} AND COALESCE(madvhd,'') <> '' LIMIT 1` tại cả nhánh mở Viện phí và chốt chặn `nhathuoc.kiemtradathu = 1`.
+- **Yêu cầu CSDL:** **`Zero-DDL 100%`** (không tạo/sửa bảng, cột, index hay function; tương thích PostgreSQL `9.4+`).
+- **Bảng phiên bản tương thích (DAG 6 repo):**
+  | Tầng | Module | Phiên bản cũ | Phiên bản mới |
+  | :---: | :--- | :--- | :--- |
+  | 1 (DAL) | `HosFees.DataAccess.dll` | `3.26.1224.1` | `3.26.1231.0` |
+  | 2 (BLL) | `HosFees.BusinessLogic.dll` | `3.26.1222.0` | `3.26.1231.0` |
+  | 3 (UI) | `HosFees.dll` | `3.26.1230.0` | `3.26.1231.0` |
+  | 4 (EXE) | `Fees.exe` (`Fees`) | `3.26.1230.2` | `3.26.1231.0` |
+  | 5 (UI) | `HosPrinter.dll` | `3.26.1230.2` | `3.26.1231.0` |
+  | 6 (EXE) | `HospitalPrinter.exe` (`Printer`) | `3.26.1230.7` | `3.26.1231.1` |
+- **Tài liệu hướng dẫn (Wiki):** https://i.dh-his.com/dh-assets/dh-huong-dan/wiki/Printer-Mo-form-Vien-phi-khi-nhan-In-Nha-thuoc-YEUCAU-1167
+
+---
+
+### Phần 2 — Chi tiết thay đổi
+
+- ✨: `[HosFees.DataAccess]` Bổ sung 3 thuộc tính tách biệt `SinglePatientFilterMaBN`, `SinglePatientFilterMaKB`, `SinglePatientFilterIsBanLe` trên entity `CPhiBenhNhan` (không tái dùng `dsBenhNhan.MaBA` hay `bChiTiet`); tối ưu `GetDsBenhNhan` (nhánh `NgoaiTru && VPNhaThuoc && !bChiTiet`): nhánh `xbl` chạy riêng `filterBanLe` kèm `ct.makh = :sp_makb` (ăn `chungtu_idx_fees` + `pshdxn_idx3`), nhánh `xbb` bỏ `filterBanLe` và lọc trực tiếp `dk.mabn = :sp_mabn AND (dk.makb = :sp_makb OR dk.maba/nt.maba = :sp_makb)` trên cả Branch 1 & Branch 2 (`0 Seq Scan`, bỏ lọc ngày/tháng trên nhánh định danh 1 BN để cứu ca `bant=1` lệch ngày `ngayhd != kb.ngaykcb` và giao thừa `31/12 → 01/01`). Khi `SinglePatientFilterMaBN` rỗng (`Fees.exe` độc lập), giữ nguyên 100% SQL cũ.
+- 🐛: `[HosFees]` Cập nhật đồng bộ 4 hàm trong `FrmCPhiBenhNhan.NhaThuocBridge.cs` (`IsLockedPatientMatch`, `IsCurrentBenhNhanGridRowLockedMatch`, `PruneDsBenhNhanToLockedPatient`, `SelectTargetBenhNhanRow`) khớp cả `makb` và `maba` (đọc an toàn từ `DataRowView` fallback `GridEXRow.Cells`, ưu tiên dòng `dathu == 0` khi nhiều lượt trùng `maba`), đồng thời gán/reset sạch 3 cờ `SinglePatientFilter*` ở `ExecuteNhaThuocOpenRequest`, `ResetNhaThuocCachedState`, `ClearSinglePatientLockForCacheReset` và `finally` của `loadDSBenhNhan` (bảo toàn 100% Warm Cache `xbl → BANT → xbb` & `Fees.exe` độc lập).
+- 🐛: `[HosPrinter]` Sửa 2 câu truy vấn kiểm tra `madvhd` tại `FrmInPhieuKCB.cs:703,760` sang `WHERE (makb={1} OR maba={1}) AND mabn={2} AND COALESCE(madvhd,'') <> '' LIMIT 1` để hỗ trợ chính xác BANT/toaxv=1.
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1167
+- ☑: https://i.dh-his.com/code-dh-hospital/dh-hos-code-only/pulls/914
+- 📗: Zero-DDL 100% (PostgreSQL `9.4+`). `EXPLAIN (ANALYZE, BUFFERS)` đa DB (`binh_vienydhdt_2026n_new` PG 11.5: `0.969 ms / 60 buf` cho `xbb`, `0.166 ms / 14 buf` cho `xbl`; `binh_bvq12` PG 11.19 11 GB: `4.353 ms / 0 Seq Scan`; `duc_so10_script` PG 9.4.26: PASS 100%).
+- 📕: Kiểm thử E2E WinForms trên DB clone cách ly `tmp_repro_yc1167_bant_74787` (`eInvoiceMode=block`, `blockSigning=true`, `0% PII`, `10/10` ảnh S3 `HTTP 200`):
+
+![Đối chiếu TRƯỚC / SAU sửa BANT mở Viện phí nhà thuốc từ Printer (YEUCAU#1167 PA 2)](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1167/202612301958-1542_e2e-yc1167-pa2-00-compare-before-after.png)
+
+![Case 1 (TRƯỚC sửa v.3.26.1230.2): BANT 2026005379/N2026152108 lưới rỗng 0/0 và cảnh báo Không tìm thấy](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1167/202612301938-1526_e2e-yc1167-pa2-01-before-bant-not-found.png)
+
+![Case 2A (SAU sửa — Mode 1): Tự khớp 1/1 dòng BANT BHYT + nạp đủ AC07+AC10 = 75,792 đ, dừng chờ Lưu](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1167/202612301945-1527_e2e-yc1167-pa2-02-after-mode1-ready.png)
+
+![Case 2A (SAU sửa — Mode 1 đã Lưu + VietQR): Số CT NC3.00001/12 = 75,792 đ, makb=2612006870, 0 -TEMP](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1167/202612301947-1531_e2e-yc1167-pa2-03-after-mode1-saved-qr.png)
+
+![Case 2B (SAU sửa — Mode 2): 1 chạm tự mở → nạp → Lưu NC3.00002/12 → ShowQR polling 2.5s](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1167/202612301949-1536_e2e-yc1167-pa2-04-after-mode2-autosave-qr.png)
+
+![Case 3 (Warm Cache 1/3 — Bán lẻ xbl): BLNB7.00001/1226 ăn index chungtu_idx_fees + pshdxn_idx3](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1167/202612301952-1538_e2e-yc1167-pa2-05a-xbl.png)
+
+![Case 3 (Warm Cache 2/3 — BANT Thu phí): 2026005126/N2026151830 sạch state xbl, tự khớp 1/1 dòng Thu phí](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1167/202612301954-1539_e2e-yc1167-pa2-05b-bant-thuphi.png)
+
+![Case 3 (Biên — BANT bant=1 lệch ngày toa 20 ngày): 2026001220 ngayhd=01/12 != ngayvv=21/12 nạp đủ 11/11 thuốc](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1167/202612301955-1540_e2e-yc1167-pa2-06-bant1-date-mismatch.png)
+
+![Case 3 (Warm Cache 3/3 — Ngoại trú thường xbb): 2026005427/2612006960 sạch state Warm Cache, khóa đúng 1/1 BN](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1167/202612301957-1541_e2e-yc1167-pa2-05c-xbb-ngoaitru.png)
+
+![Case 3F (Hồi quy — Fees.exe độc lập): Không khóa lưới, giữ nguyên 100% SQL và tìm kiếm bình thường](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1167/202612301952-1537_e2e-yc1167-pa2-07-fees-standalone-unlocked.png)
+
 ## [v.3.26.1231.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612310-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612310-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalPrinterexe%2F32612310-NasDHSolutions.json)</sup></sup></sub>
 
 ### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng
